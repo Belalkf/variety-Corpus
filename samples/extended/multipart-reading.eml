@@ -1,0 +1,35 @@
+From: Field notes <notes@example.invalid>
+To: Review team <review@example.invalid>
+Subject: River gauge =?utf-8?b?4oCT?= revised reading
+Date: Tue, 01 Jan 2030 09:00:00 +0000
+Message-ID: <river-gauge-1@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="variety-outer-mime-boundary"
+
+--variety-outer-mime-boundary
+Content-Type: multipart/alternative; boundary="variety-reading-alternatives"
+
+--variety-reading-alternatives
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+The gauge read 0.41 metres. The CSV lists the earlier and later values.
+
+--variety-reading-alternatives
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<h1>River gauge</h1><p>The gauge read <strong>0.41 metres</strong>.</p>
+
+--variety-reading-alternatives--
+
+--variety-outer-mime-boundary
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="reading-change.csv"
+MIME-Version: 1.0
+
+cmVhZGluZyx2YWx1ZQ0KZWFybGllciwwLjQwDQpsYXRlciwwLjQxDQo=
+
+--variety-outer-mime-boundary--

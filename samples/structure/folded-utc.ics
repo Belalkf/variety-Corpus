@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Variety Corpus//Local fixtures//EN
+BEGIN:VEVENT
+UID:check-utc@example.invalid
+DTSTAMP:20300101T090000Z
+DTSTART:20300110T090000Z
+DTEND:20300110T094500Z
+SUMMARY:Gauge check\, North bank
+DESCRIPTION:Record the water level at the lower mark and file a short note
+ with the result.
+END:VEVENT
+END:VCALENDAR

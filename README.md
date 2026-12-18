@@ -1,0 +1,21 @@
+# Variety Corpus
+
+Small test files for preview, import, metadata and conversion checks. The samples cover different structures, such as a recurring calendar event, a notebook with saved output, a CMYK JPEG, an animated WebP and a video with two audio tracks.
+
+Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
+
+| Folder | Examples |
+| --- | --- |
+| [Structure](samples/structure) | HTML and XHTML, calendars, Python, notebooks, SQL database, mixed ZIP storage and media |
+| [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, 16-bit PNG, mixed-page TIFF, animated WebP and tagged audio |
+| [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
+
+After cloning or extracting the repository, verify the samples from the repository root.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
+
+Project fixtures are available under the [MIT License](LICENSE). The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).

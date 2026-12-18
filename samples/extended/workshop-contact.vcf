@@ -1,0 +1,8 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Variety Demo
+N:Demo;Variety;;;
+ORG:Test workshop;Calibration
+EMAIL;TYPE=WORK:sample@example.invalid
+NOTE:First line\nSecond line
+END:VCARD

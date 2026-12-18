@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96">
+<title>Gauge illustration</title><desc>Two bars with a shared colour scale.</desc>
+<defs><linearGradient id="ink"><stop offset="0" stop-color="#023c46"/>
+<stop offset="1" stop-color="#8fcdb8"/></linearGradient></defs>
+<g fill="url(#ink)" transform="translate(18 12)"><rect y="20" width="32" height="44"/>
+<rect x="48" width="32" height="64"/></g><text x="15" y="90">A: 40 · B: 60</text></svg>
