@@ -1,3 +1,4 @@
 samples/** -text whitespace=cr-at-eol
 samples/documents-and-records/pdf-inherited-blank.pdf -diff
 samples/documents-and-records/tsv-ragged-rows.tsv whitespace=-blank-at-eol,cr-at-eol
+samples/legacy-office/wordperfect-61.rtf whitespace=-blank-at-eol,cr-at-eol
