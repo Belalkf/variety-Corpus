@@ -1,0 +1,9 @@
+title = "Gauge checks"
+date = 2030-01-12T09:00:00Z
+
+[[checks]]
+name = "Pressure"
+limits = { min = 4, max = 10 }
+[[checks]]
+name = "Temperature"
+readings = [20.4, 20.6]

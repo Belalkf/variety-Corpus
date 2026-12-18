@@ -1,0 +1,5 @@
+2030-01-12T09:00:00Z INFO source=Gauge-A status=started
+2030-01-12T09:00:01Z WARN source=Gauge-A status=retry
+  reason: fictional test interruption
+  delay_ms: 20
+2030-01-12T09:00:01Z INFO source=Gauge-A status=ready

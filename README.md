@@ -8,6 +8,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | --- | --- |
 | [Structure](samples/structure) | HTML and XHTML, calendars, Python, notebooks, SQL database, mixed ZIP storage and media |
 | [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, 16-bit PNG, mixed-page TIFF, animated WebP and tagged audio |
+| [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
 
 After cloning or extracting the repository, verify the samples from the repository root.
