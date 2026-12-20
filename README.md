@@ -20,6 +20,8 @@ After cloning or extracting the repository, verify IDs, hashes and notice paths 
 python3 verify.py
 ```
 
+Finder may create `.DS_Store` files while browsing. The check ignores these unless they are listed as samples; Git ignores them by default. Other unlisted files still fail the check.
+
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
 Project fixtures are available under the [MIT License](LICENSE). The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).

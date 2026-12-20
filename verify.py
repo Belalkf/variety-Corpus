@@ -9,13 +9,13 @@ def main():
     root = Path(__file__).resolve().parent
     with (root / "catalog.tsv").open(encoding="utf-8", newline="") as stream:
         entries = list(csv.DictReader(stream, delimiter="\t"))
+    paths = {entry["path"] for entry in entries}
     samples = {
         file.relative_to(root).as_posix()
         for file in (root / "samples").rglob("*")
-        if file.is_file()
+        if file.is_file() and (file.name != ".DS_Store" or file.relative_to(root).as_posix() in paths)
     }
     ids = {entry["id"] for entry in entries}
-    paths = {entry["path"] for entry in entries}
     if "" in ids or len(entries) != len(ids):
         raise SystemExit("Every sample needs a unique, nonempty ID.")
     if len(entries) != len(paths) or paths != samples:
