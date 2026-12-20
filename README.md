@@ -1,6 +1,6 @@
 # Variety Corpus
 
-Small test files for preview, import, metadata and conversion checks. The samples cover different structures, such as a recurring calendar event, a notebook with saved output, a CMYK JPEG, an animated WebP and a video with two audio tracks.
+Small test files for preview, import, metadata and conversion checks. The samples cover different structures, such as a recurring calendar event, a notebook with saved output, a CMYK JPEG, a fictional GPS-tagged JPEG, an animated WebP and a video with two audio tracks.
 
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
