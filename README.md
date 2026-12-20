@@ -26,3 +26,4 @@ The catalog covers selected structures. When adding a sample, record the gap it 
 
 Project fixtures are available under the [MIT License](LICENSE). The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md).
+The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md).
