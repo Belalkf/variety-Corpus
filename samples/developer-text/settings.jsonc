@@ -1,0 +1,6 @@
+{
+  // Keep the address literal.
+  "url": "https://example.invalid/workshop",
+  /* Review before use. */
+  "enabled": true
+}

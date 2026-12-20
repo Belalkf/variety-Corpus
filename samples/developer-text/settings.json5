@@ -1,0 +1,6 @@
+{
+  // A fictional workspace.
+  name: 'North garden',
+  counts: [1, 2,],
+  ready: true,
+}

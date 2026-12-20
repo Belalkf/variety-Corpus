@@ -6,6 +6,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 
 | Folder | Examples |
 | --- | --- |
+| [Developer text](samples/developer-text) | JSONC, JSON5, reStructuredText, LaTeX, BibTeX and Java properties |
 | [Structure](samples/structure) | HTML and XHTML, calendars, Python, notebooks, SQL database, mixed ZIP storage and media |
 | [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, multi-size ICO, mixed-page TIFF, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
