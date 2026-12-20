@@ -7,7 +7,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | Folder | Examples |
 | --- | --- |
 | [Structure](samples/structure) | HTML and XHTML, calendars, Python, notebooks, SQL database, mixed ZIP storage and media |
-| [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated PNG and WebP, mixed-page TIFF, tagged audio, WebM and MOV |
+| [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, multi-size ICO, mixed-page TIFF, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
 | [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable and minimal PDF, OpenDocument, mixed UTF-16 line endings and table and JSON Lines edge cases |
 | [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
