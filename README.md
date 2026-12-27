@@ -26,6 +26,6 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
-Project fixtures are available under the [MIT License](LICENSE). The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
+Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md).
 The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md).
