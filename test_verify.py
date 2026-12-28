@@ -19,7 +19,10 @@ class VerifyTests(unittest.TestCase):
             if row["notice"] == "LICENSE":
                 self.assertEqual(row["rights"], "MIT NON-AI")
             else:
-                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0"})
+                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT"})
+                if row["rights"] == "CC0-1.0 AND MIT":
+                    self.assertIn("python-docx-LICENSE.txt", (source / row["notice"]).read_text())
+                    self.assertTrue((source / "notices/python-docx-LICENSE.txt").is_file())
 
     def test_finder_metadata_is_ignored_but_unknown_sample_fails(self):
         source = Path(__file__).resolve().parent
