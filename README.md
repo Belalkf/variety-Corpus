@@ -9,7 +9,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Ambiguous TS](samples/ambiguous-ts) | TypeScript source and MPEG transport video with the same extension |
 | [Developer text](samples/developer-text) | JSONC, JSON5, reStructuredText, LaTeX, BibTeX and Java properties |
 | [Structure](samples/structure) | HTML and XHTML, calendars with a daylight change and moved event, Python, notebooks, SQL database, mixed ZIP storage, misnamed and truncated images, and media |
-| [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, tagged audio, WebM and MOV |
+| [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
 | [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings and table and JSON Lines edge cases |
 | [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
@@ -27,7 +27,7 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
-The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md).
+The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md). The [synthetic QR page fixtures](notices/qr-synthetic-cc0.md) are also CC0.
 The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md).
 
 The fictional two-page scanned invoice has no text layer. Its [recipe](recipes/scanned-invoice.py) draws text into images; the [font note](notices/aileron-raster-text.md) records its source. Use it to check OCR and page order.
