@@ -11,7 +11,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Structure](samples/structure) | HTML and XHTML, calendars with a daylight change and moved event, Python, notebooks, SQL database, mixed ZIP storage and media |
 | [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
-| [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable and minimal PDF, OpenDocument, mixed UTF-16 line endings and table and JSON Lines edge cases |
+| [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings and table and JSON Lines edge cases |
 | [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
 | [Legacy Office exports](samples/legacy-office) | WordPerfect 6.1 RTF and LibreOffice 7 exports with ODF 1.3 metadata |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
@@ -29,3 +29,5 @@ The catalog covers selected structures. When adding a sample, record the gap it 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md).
 The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md).
+
+The fictional two-page scanned invoice has no text layer. Its [recipe](recipes/scanned-invoice.py) draws text into images; the [font note](notices/aileron-raster-text.md) records its source. Use it to check OCR and page order.
