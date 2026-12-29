@@ -7,7 +7,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | Folder | Examples |
 | --- | --- |
 | [Ambiguous TS](samples/ambiguous-ts) | TypeScript source and MPEG transport video with the same extension |
-| [Developer text](samples/developer-text) | CSS, JavaScript, JSONC, JSON5, reStructuredText, LaTeX, BibTeX and Java properties |
+| [Developer text](samples/developer-text) | CSS, JavaScript, Fish, fictional environment settings, JSONC, JSON5, reStructuredText, LaTeX, BibTeX and Java properties |
 | [Structure](samples/structure) | HTML and XHTML, related HTML reports, related JSON, YAML and XML states, a JSON Lines event stream, GeoJSON with a polygon hole, calendars, Python, notebooks with rich output and errors, related SQL tables with an audit trigger, mixed ZIP storage, misnamed and truncated images and PDFs, and media |
 | [Extended](samples/extended) | MIME mail with an inline image and a Unicode attachment name, calendar alarm, vCard 3 and a two-contact vCard 4, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, repeated and reversed-word comparison pairs, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
