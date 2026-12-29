@@ -15,6 +15,8 @@ def test_user_password_is_required():
         assert pdf.is_encrypted
         assert len(pdf.pages) == 2
         assert len(pdf.Root.AcroForm.Fields) > 0
+        assert str(pdf.docinfo.Author) == 'Variety Corpus'
+        assert str(pdf.docinfo.Creator) == 'anonymous'
         assert not pdf.allow.extract
         assert not pdf.allow.modify_form
 
@@ -25,6 +27,8 @@ def test_empty_user_password_keeps_encryption_and_permissions():
         assert pdf.is_encrypted
         assert len(pdf.pages) == 2
         assert len(pdf.Root.AcroForm.Fields) > 0
+        assert str(pdf.docinfo.Author) == 'Variety Corpus'
+        assert str(pdf.docinfo.Creator) == 'anonymous'
         assert not pdf.allow.extract
         assert not pdf.allow.modify_form
     with pikepdf.open(path, password='owner') as pdf:
