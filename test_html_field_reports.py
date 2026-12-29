@@ -1,0 +1,64 @@
+"""Check related fictional HTML reports for preview and comparison."""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parent / 'samples/structure'
+
+
+class ReportParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags = Counter()
+        self.attributes = []
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tags[tag] += 1
+        self.attributes.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+class HtmlFieldReportTests(unittest.TestCase):
+    def test_both_reports_have_the_intended_structures(self):
+        for state in ('before', 'after'):
+            with self.subTest(state=state):
+                text = (ROOT / f'field-report-{state}.html').read_text(encoding='utf-8')
+                parser = ReportParser()
+                parser.feed(text)
+                self.assertEqual(parser.tags['table'], 1)
+                self.assertEqual(parser.tags['svg'], 1)
+                self.assertEqual(parser.tags['template'], 1)
+                self.assertEqual(parser.tags['script'], 0)
+                self.assertEqual(parser.tags['iframe'], 0)
+                self.assertIn('محطة النهر', ''.join(parser.text))
+                self.assertIn(('p', {'lang': 'ar', 'dir': 'rtl'}), parser.attributes)
+                self.assertTrue(any(tag == 'th' and attrs.get('rowspan') == '2'
+                                    for tag, attrs in parser.attributes))
+                self.assertTrue(any(tag == 'th' and attrs.get('colspan') == '2'
+                                    for tag, attrs in parser.attributes))
+                self.assertTrue(any(tag == 'fieldset' and 'disabled' in attrs
+                                    for tag, attrs in parser.attributes))
+                for tag, attrs in parser.attributes:
+                    self.assertFalse({'src', 'action', 'formaction', 'poster'} & attrs.keys(), tag)
+                    if 'href' in attrs:
+                        self.assertTrue(attrs['href'].startswith('#'))
+                self.assertNotIn('url(', text.lower())
+                self.assertNotIn('@import', text.lower())
+
+    def test_later_report_changes_only_the_documented_fields(self):
+        before = (ROOT / 'field-report-before.html').read_text(encoding='utf-8')
+        after = (ROOT / 'field-report-after.html').read_text(encoding='utf-8')
+        expected = before.replace('<td>10</td><td>Needs review</td>', '<td>12</td><td>Ready</td>')
+        expected = expected.replace('<strong>Needs review</strong>', '<strong>Ready</strong>')
+        expected = expected.replace('&gt;10&lt;/reading&gt;', '&gt;12&lt;/reading&gt;')
+        expected = expected.replace('        <li>Check the seal.</li>\n',
+                                    '        <li>Check the seal.</li>\n        <li>Record the final amount.</li>\n')
+        self.assertEqual(after, expected)
+
+
+if __name__ == '__main__':
+    unittest.main()
