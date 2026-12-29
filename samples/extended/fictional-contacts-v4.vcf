@@ -1,0 +1,23 @@
+BEGIN:VCARD
+VERSION:4.0
+KIND:individual
+FN:One Sample
+N:Sample;One;;;
+UID:urn:uuid:00000000-0000-4000-8000-000000000001
+ORG:Imaginary Workshop;Calibration
+EMAIL;TYPE=work;PREF=1:one@example.invalid
+EMAIL;TYPE=home:alternate@example.invalid
+TEL;VALUE=uri;TYPE=work:tel:+1-202-555-0101
+ADR;TYPE=work:;;Unit 7\, Example Walk;Testville;;00000;Example
+NOTE:First line\nSecond line\, with escaped punctuation and Arabic: محط
+ ة النهر محطة النهر محطة النهر.
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+KIND:org
+FN:وحدة اختبار
+UID:urn:uuid:00000000-0000-4000-8000-000000000002
+ORG:Imaginary Workshop;Support
+EMAIL;TYPE=work:team@example.invalid
+CATEGORIES:Fixture,Local
+END:VCARD
