@@ -11,7 +11,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Structure](samples/structure) | HTML and XHTML, related HTML reports, related JSON, YAML and XML states, a JSON Lines event stream, calendars, Python, notebooks, SQL database, mixed ZIP storage, misnamed and truncated images and PDFs, and media |
 | [Extended](samples/extended) | MIME mail with an inline image and a Unicode attachment name, calendar alarm, vCard 3 and a two-contact vCard 4, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, repeated and reversed-word comparison pairs, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
-| [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, and table and JSON Lines edge cases |
+| [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable, encrypted, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, and table and JSON Lines edge cases |
 | [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
 | [Legacy Office exports](samples/legacy-office) | WordPerfect 6.1 RTF and LibreOffice 7 exports with ODF 1.3 metadata |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
@@ -28,6 +28,8 @@ The catalog covers selected structures. When adding a sample, record the gap it 
 
 The field-observations JSON and YAML have the same values; the YAML also uses an alias. The changed JSON alters one nested amount. Their large integer is above JavaScript's safe integer range, so a tool must not silently round it.
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
+
+The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md). The [synthetic QR pages](notices/qr-synthetic-cc0.md), [PDF input cases](notices/pdf-edge-synthetic-cc0.md), [tables](notices/table-synthetic-cc0.md) and [wording text](notices/wording-synthetic-cc0.md) are also CC0; the DOCX template keeps its MIT licence.
