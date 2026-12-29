@@ -1,0 +1,16 @@
+/* Fictional CSS: words like color and url() here are comments. */
+:root {
+  --field-accent: #1a645d;
+  --field-label: "brace } and colon: stay in this string";
+}
+
+@media (prefers-color-scheme: dark) {
+  .card[data-state="ready"]:hover {
+    color: var(--field-accent);
+    background: linear-gradient(90deg, #123, rgb(8 24 32 / 80%));
+  }
+}
+
+@supports (display: grid) {
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
