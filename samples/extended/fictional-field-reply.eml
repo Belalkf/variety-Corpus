@@ -1,0 +1,56 @@
+From: Field Desk <desk@example.invalid>
+To: Review Desk <review@example.invalid>
+Date: Mon, 07 Jun 2021 10:30:00 +0000
+Subject: Re: Field notes =?utf-8?b?4oCUINmF2LHYp9is2LnYqQ==?=
+Message-ID: <reply-2@example.invalid>
+In-Reply-To: <report-1@example.invalid>
+References: <report-1@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="variety-mixed-boundary"
+
+--variety-mixed-boundary
+Content-Type: multipart/alternative; boundary="variety-alternative-boundary"
+
+--variety-alternative-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+The fictional field report is ready.
+المراجعة جاهزة.
+
+--variety-alternative-boundary
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="variety-related-boundary"
+
+--variety-related-boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+VGhlIGZpY3Rpb25hbCBmaWVsZCByZXBvcnQgaXMgcmVhZHkuPC9wPjxw
+IGxhbmc9ImFyIj7Yp9mE2YXYsdin2KzYudipINis2KfZh9iy2KkuPC9wPjxpbWcgYWx0PSJzdGF0
+dXMiIHNyYz0iY2lkOnN0YXR1c0BleGFtcGxlLmludmFsaWQiPjwvYm9keT48L2h0bWw+DQo=
+
+--variety-related-boundary
+Content-Type: image/svg+xml
+Content-Transfer-Encoding: base64
+Content-Disposition: inline; filename="status.svg"
+Content-ID: <status@example.invalid>
+MIME-Version: 1.0
+
+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0
+PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOCIgZmlsbD0iZ3JlZW4iLz48L3N2Zz4=
+
+--variety-related-boundary--
+
+--variety-alternative-boundary--
+
+--variety-mixed-boundary
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*=utf-8''%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A7%D8%AA.csv
+MIME-Version: 1.0
+
+c3RhdGlvbixjb3VudApOb3J0aCwxMgpTb3V0aCw4Cg==
+
+--variety-mixed-boundary--
