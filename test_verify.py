@@ -41,6 +41,34 @@ class VerifyTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Each sample must have exactly one catalog row", result.stderr)
 
+    def test_missing_or_unknown_rights_and_provenance_fail(self):
+        source = Path(__file__).resolve().parent
+        with TemporaryDirectory(prefix="variety-rights-") as temporary:
+            root = Path(temporary) / "corpus"
+            shutil.copytree(source, root, ignore=shutil.ignore_patterns(".git", ".DS_Store", "__pycache__"))
+            catalog = root / "catalog.tsv"
+            with catalog.open(encoding="utf-8", newline="") as stream:
+                reader = csv.DictReader(stream, delimiter="\t")
+                fields, entries = reader.fieldnames, list(reader)
+            for field, value in (("rights", ""), ("rights", "unknown"), ("rights", "TBD"),
+                                 ("provenance", " "), ("provenance", "—")):
+                with self.subTest(field=field, value=value):
+                    rows = [dict(entry) for entry in entries]
+                    rows[0][field] = value
+                    with catalog.open("w", encoding="utf-8", newline="") as stream:
+                        writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t", lineterminator="\n")
+                        writer.writeheader()
+                        writer.writerows(rows)
+                    result = subprocess.run([sys.executable, str(root / "verify.py")], capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("rights and provenance", result.stderr)
+
+            data = catalog.read_text(encoding="utf-8")
+            catalog.write_text(data.replace("\tupstream\n", "\n", 1), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(root / "verify.py")], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("catalog columns", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,11 +4,21 @@ import csv
 import hashlib
 from pathlib import Path
 
+FIELDS = ("id", "path", "sha256", "size", "structure", "rights", "notice", "provenance", "upstream")
+
 
 def main():
     root = Path(__file__).resolve().parent
     with (root / "catalog.tsv").open(encoding="utf-8", newline="") as stream:
-        entries = list(csv.DictReader(stream, delimiter="\t"))
+        reader = csv.DictReader(stream, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != FIELDS:
+            raise SystemExit("The catalog columns are missing or out of order.")
+        entries = list(reader)
+    for entry in entries:
+        if (None in entry or any(not entry[field] or not entry[field].strip() for field in FIELDS)
+                or any(entry[field].strip().casefold() in {"unknown", "tbd", "n/a", "none", "-", "—"}
+                       for field in ("rights", "provenance"))):
+            raise SystemExit("Every sample needs all catalog fields, including rights and provenance.")
     paths = {entry["path"] for entry in entries}
     samples = {
         file.relative_to(root).as_posix()
@@ -38,7 +48,7 @@ def main():
     lines = (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
     if len(lines) != len(entries) or set(lines) != manifest:
         raise SystemExit("SHA256SUMS differs from the verified catalog.")
-    print(f"Verified {len(entries)} samples, IDs, hashes and notice paths.")
+    print(f"Verified {len(entries)} samples, catalog fields, IDs, hashes and notice paths.")
 
 
 if __name__ == "__main__":
