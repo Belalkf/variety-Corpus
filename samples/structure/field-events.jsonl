@@ -1,0 +1,6 @@
+{"event":"opened","id":"0042","at":"2021-06-07T10:00:00Z","station":"North","tags":["water","مراجعة"]}
+{"event":"reading","id":"0042","at":"2021-06-07T10:01:00Z","value":12.5,"unit":"L","note":null}
+{"event":"reading","id":"0043","at":"2021-06-07T10:02:00Z","value":0,"unit":"L","note":""}
+{"event":"corrected","id":"0042","at":"2021-06-07T10:03:00Z","value":13,"reason":"Gauge recalibrated\nafter inspection"}
+{"event":"tagged","id":"0043","at":"2021-06-07T10:04:00Z","tags":[]}
+{"event":"closed","id":"0042","at":"2021-06-07T10:05:00Z","accepted":true}
