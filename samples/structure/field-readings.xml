@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?fixture kind="fictional-report"?>
+<r:report xmlns:r="urn:variety:report" xmlns:m="urn:variety:measure" xml:lang="en">
+  <r:title>Fictional field readings</r:title>
+  <r:note>Keep <r:em>all</r:em> values &amp; units together.</r:note>
+  <r:readings>
+    <m:reading id="east" unit="L"><m:value>12</m:value><m:label xml:lang="ar">محطة النهر</m:label></m:reading>
+    <m:reading id="west" unit="L"><m:value>8</m:value><m:label>Café</m:label></m:reading>
+  </r:readings>
+  <r:expression><![CDATA[1 < 2 & 3 > 2]]></r:expression>
+  <r:empty/>
+  <!-- Fictional content, for local tests. -->
+</r:report>
