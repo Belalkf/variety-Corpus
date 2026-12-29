@@ -20,9 +20,13 @@ def main():
                        for field in ("rights", "provenance"))):
             raise SystemExit("Every sample needs all catalog fields, including rights and provenance.")
     paths = {entry["path"] for entry in entries}
+    sample_root = root / "samples"
+    sample_files = list(sample_root.rglob("*"))
+    if sample_root.is_symlink() or any(file.is_symlink() for file in sample_files):
+        raise SystemExit("Samples cannot contain symbolic links.")
     samples = {
         file.relative_to(root).as_posix()
-        for file in (root / "samples").rglob("*")
+        for file in sample_files
         if file.is_file() and (file.name != ".DS_Store" or file.relative_to(root).as_posix() in paths)
     }
     ids = {entry["id"] for entry in entries}
@@ -41,7 +45,9 @@ def main():
         notice = entry["notice"]
         if notice != "LICENSE" and not notice.startswith("notices/"):
             raise SystemExit(f"Invalid notice path for {path}")
-        if ".." in Path(notice).parts or not (root / notice).is_file():
+        parts = Path(notice).parts
+        linked = any(root.joinpath(*parts[:index]).is_symlink() for index in range(1, len(parts) + 1))
+        if ".." in parts or linked or not (root / notice).is_file():
             raise SystemExit(f"Missing notice for {path}")
         manifest.add(f"{digest}  {path}")
 

@@ -16,7 +16,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Legacy Office exports](samples/legacy-office) | WordPerfect 6.1 RTF and LibreOffice 7 exports with ODF 1.3 metadata |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
 
-After cloning or extracting the repository, verify catalog fields, IDs, hashes and notice paths from the repository root. This check cannot decide whether a license claim or privacy review is correct.
+After cloning or extracting the repository, verify catalog fields, IDs, hashes and notice paths from the repository root. It rejects symbolic links inside the sample tree and in notice paths. It cannot decide whether a license claim or privacy review is correct.
 
 ```sh
 python3 verify.py
