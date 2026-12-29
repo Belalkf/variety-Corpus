@@ -8,7 +8,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | --- | --- |
 | [Ambiguous TS](samples/ambiguous-ts) | TypeScript source and MPEG transport video with the same extension |
 | [Developer text](samples/developer-text) | JSONC, JSON5, reStructuredText, LaTeX, BibTeX and Java properties |
-| [Structure](samples/structure) | HTML and XHTML, a related pair of styled HTML reports, calendars with a daylight change and moved event, Python, notebooks, SQL database, mixed ZIP storage, misnamed and truncated images and PDFs, and media |
+| [Structure](samples/structure) | HTML and XHTML, related HTML reports, equivalent JSON and YAML with a changed JSON state, calendars, Python, notebooks, SQL database, mixed ZIP storage, misnamed and truncated images and PDFs, and media |
 | [Extended](samples/extended) | MIME mail, calendar alarm, vCard, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, repeated and reversed-word comparison pairs, tagged audio, WebM and MOV |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
 | [Documents and records](samples/documents-and-records) | Mixed Markdown, fillable, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, and table and JSON Lines edge cases |
@@ -25,6 +25,8 @@ python3 verify.py
 Finder may create `.DS_Store` files while browsing. The check ignores these unless they are listed as samples; Git ignores them by default. Other unlisted files still fail the check.
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
+
+The field-observations JSON and YAML have the same values; the YAML also uses an alias. The changed JSON alters one nested amount. Their large integer is above JavaScript's safe integer range, so a tool must not silently round it.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md). The [synthetic QR pages](notices/qr-synthetic-cc0.md), [PDF input cases](notices/pdf-edge-synthetic-cc0.md), [tables](notices/table-synthetic-cc0.md) and [wording text](notices/wording-synthetic-cc0.md) are also CC0; the DOCX template keeps its MIT licence.

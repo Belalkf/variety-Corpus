@@ -1,0 +1,26 @@
+# Fictional data; the alias intentionally points to the defaults mapping.
+schema: field-readings-v1
+title: Fictional field readings
+active: true
+maintenance: null
+large_integer: 9007199254740993
+quoted_number: '0042'
+date_text: '2026-03-08'
+quoted_boolean: 'on'
+temperature_c: -2.5
+defaults: &station_defaults
+  unit: L
+  alarm: false
+backup: *station_defaults
+readings:
+  - id: east
+    amount: 12
+    label: محطة النهر
+  - id: west
+    amount: 8
+    label: Café
+notes: |
+  First line
+  Second: A & B
+empty_list: []
+empty_map: {}
