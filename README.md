@@ -39,7 +39,7 @@ On 30 December 2026, Treaner's source table writer added an apostrophe to `docum
 
 For `documents-and-records/formula-prefix-variants`, the source writer saved all 16 rows and the same LibreOffice version opened none as formulas. Its default import changed `0042` to the number `42` and changed a CR inside one cell to LF. The CSV source and Treaner copy kept those original characters; other spreadsheet apps and import settings may differ.
 
-The portrait video has non-square pixels. On 30 December 2026, Treaner's source worker at `90013133d` skipped it with a clear message and kept the original. It did not produce a compressed copy; installed-app behavior remains unverified.
+The portrait video has non-square pixels. On 30 December 2026, Treaner's older source worker and the local Dev bundle worker skipped it with a clear message and kept the original. A separate [source change](https://github.com/Belalkf/treaner/tree/codex/media-pixel-aspect-20261230) saved a smaller copy at 1 Mbit/s with the same display shape. That change is not in the checked Dev bundle; installed-app and visible UI behavior remain unverified.
 
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
