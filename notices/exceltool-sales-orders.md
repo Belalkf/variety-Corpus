@@ -1,0 +1,5 @@
+# ExcelTool sales orders workbook
+
+`workshop-documents/exceltool-sales-orders-xls` is the unmodified `sales-orders.xls` published by [ExcelTool.io](https://www.exceltool.io/sample-excel-files), an invented 250-order dataset. The publisher releases the sample files under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and permits redistribution and commercial use. Its [manifest](https://www.exceltool.io/fixtures/manifest.json) identifies the file and SHA-256 `494313df4790164d1b8ec5ed2c33167d2515bd3cc382359d637e3cf70113af70`.
+
+The file contains two visible sheets, an About sheet with attribution and license, and publisher metadata. A limited inspection found the workbook and metadata streams plus a small SheetJS marker, with no other embedded OLE streams. Its Orders sheet has 250 rows and stored revenue values. The workbook stream contains no BIFF formula records in this copy, even though the publisher describes the general dataset's revenue as a live formula; do not use this XLS file to establish formula-text support. The inspection is not a guarantee about all possible embedded content.
