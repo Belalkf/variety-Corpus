@@ -42,5 +42,20 @@ class FormulaAuditTests(unittest.TestCase):
         self.assertEqual(set(cells), {(1, 3), (1, 4), (2, 3), (2, 4), (3, 3), (4, 3), (5, 3)})
 
 
+class FormulaAuditChangeTests(unittest.TestCase):
+    def test_only_one_formula_changes(self):
+        from zipfile import ZipFile
+        before = ROOT/'fictional-formula-audit.xlsx'
+        after = ROOT/'fictional-formula-audit-changed.xlsx'
+        member = 'xl/worksheets/sheet1.xml'
+        old = b"<f>D4*'Rates'!$B$2</f>"
+        new = b"<f>D4*'Rates'!$B$2*2</f>"
+        with ZipFile(before) as a, ZipFile(after) as b:
+            self.assertEqual(a.namelist(), b.namelist())
+            self.assertEqual([name for name in a.namelist() if a.read(name) != b.read(name)], [member])
+            self.assertEqual(a.read(member).count(old), 1)
+            self.assertEqual(a.read(member).replace(old, new), b.read(member))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -7,3 +7,7 @@ The [Excel workbook](fictional-formula-audit.xlsx) and [Excel 97 export](fiction
 - [ ] D6 has formula `=1/0` and a calculated error in the XLS; E6 is the literal text `#DIV/0!`. They can look identical while having different kinds and contents.
 - [ ] Rates B3 is text `0042`, not the number 42. A reader must not silently drop leading zeroes.
 - [ ] Check each feature's stated scope, warnings and saved result against the original. The XLSX seed has formulas without cached results; the XLS export was calculated by LibreOffice.
+
+## Compare a formula-only change
+
+Compare the [XLSX source](fictional-formula-audit.xlsx) with the [formula-only derivative](fictional-formula-audit-changed.xlsx). Only Orders D5 changes: `=D4*'Rates'!$B$2` becomes `=D4*'Rates'!$B$2*2`; both files have empty formula caches. Check that the comparison and saved report identify the changed formula and do not claim to calculate either result.
