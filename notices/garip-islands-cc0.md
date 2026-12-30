@@ -1,0 +1,3 @@
+# Garip Islands video
+
+[Tom Hannen's Wikimedia Commons upload](https://commons.wikimedia.org/wiki/File:Approaching_the_Garip_Islands_by_boat.webm) is dedicated by its creator to [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The unmodified corpus copy matches Wikimedia's listed size and SHA-1; the catalog records its SHA-256. It shows a real sea-and-island scene, but the file metadata identifies HandBrake, so it is not claimed to be an untouched camera original. FFprobe found one silent AV1 stream declaring BT.2020 and HLG. A 2 fps visual sample showed water and distant land; this is not a full privacy audit.

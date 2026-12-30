@@ -53,6 +53,8 @@ The synthetic `extended/vfr-impulse-audio` combines that pattern with the corpus
 
 The generated `extended/hdr10-test-pattern` is silent AV1 with 10-bit HDR signals, not natural footage. Source `df49e52f1` and Dev worker `bcc2cbd90f5a` skipped it because of its color or picture format, saved no copies and kept the original. This is safe refusal, not HDR compression; installed UI remains unverified.
 
+`extended/garip-islands-boat` shows a real sea scene and has HLG/BT.2020 signals, but the published file was transcoded with HandBrake. Source `8197618f8` and Dev worker `bcc2cbd90f5a` safely skipped it, kept the original and made no copy. A [source change](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) names HDR or wide color in the reason; HDR compression, installed UI and full visual quality remain unverified.
+
 The generated `extended/rotated-90-test-pattern` simulates phone rotation with a display matrix and mono audio; it is not phone footage. At 1 Mbit/s, source `fa792b375` and Dev worker `bcc2cbd90f5a` saved portrait copies with 300 matching video presentation times and audio whose aligned decoded correlation was 1.0; the input stayed unchanged. A sampled 360-pixel frame had mean channel differences below 0.94/255. FFmpeg tools were used on both sides; full visual quality and installed UI remain unverified.
 
 The generated `extended/truncated-video` has a readable index but is deliberately cut short; it is not naturally damaged footage. Source `fa792b375` and Dev worker `bcc2cbd90f5a` failed without creating a copy and kept the input. This checks one incomplete file, not all video damage or installed UI.
