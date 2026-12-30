@@ -40,6 +40,8 @@ Three additional YAML pairs isolate comments alone, after a root scalar and afte
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
+`extended/motion-bars-timing-changed` changes only the second frame duration of `extended/motion-bars`, from 350 to 1,250 ms; both decoded frames are identical. Treaner's source image-comparison worker reported equal pixels without mentioning timing. A [source fix](https://github.com/Belalkf/treaner/tree/codex/image-animation-timing-notice-20261230) adds a timing and playback limitation to multi-frame reviews and saved reports. It does not compare timing; the installed interface remains unverified.
+
 For `documents-and-records/jsonl-recovery-types`, the structural parser retains two valid records and reports the malformed second line. Ask source `018119f16` instead refused that file at line 2 and did not allow a report. It then searched the valid `structure/field-events` file and cited the Arabic tag at line 1 and its JSON path. Both originals stayed unchanged; installed UI remains unchecked.
 
 The fictional HTML field-report pair changes a table row, status, list item and escaped XML example. On 30 December 2026, Treaner Tools source at `2bac4435a` (with an unrelated Combine edit in its checkout) reported all four changes and saved a report warning that layout, link addresses and external content are outside the comparison. The input hashes stayed unchanged; browser rendering and the installed interface were not checked.
