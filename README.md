@@ -91,3 +91,5 @@ The World Bank workbook keeps its [attribution and dataset terms](notices/world-
 The [synthetic workbook notice](notices/workbook-synthetic-cc0.md) covers fictional CC0 data, the openpyxl MIT theme and the expansion size of the larger examples.
 
 The fictional two-page scanned invoice has no text layer. Its [recipe](recipes/scanned-invoice.py) draws text into images; the [font note](notices/aileron-raster-text.md) records its source. On 30 December 2026, hidden WebKit with the Dev `139b548d2` page and worker used locally installed Tesseract to read both pages. English and German interface checks saved text and a report with both page numbers and the original hash; the test checked one identifier per page and their order. File choice and review approval were simulated. Full transcription accuracy and an attended interface check remain open.
+
+`documents/german-mixed-ocr` has a selectable English cover and an image-only German page with umlauts. Its [recipe](recipes/german-mixed-ocr.py) and [font notice](notices/german-mixed-ocr.md) describe how it was made. The page structure and raster text were checked; OCR of this fixture remains unverified.

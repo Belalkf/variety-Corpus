@@ -19,7 +19,11 @@ class VerifyTests(unittest.TestCase):
             if row["notice"] == "LICENSE":
                 self.assertEqual(row["rights"], "MIT NON-AI")
             else:
-                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0", "MIT NON-AI AND LittleCMS profile notice", "CC0-1.0 AND MIT NON-AI"})
+                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0", "MIT NON-AI AND LittleCMS profile notice", "CC0-1.0 AND MIT NON-AI", "MIT NON-AI AND Bitstream Vera"})
+                if row["rights"] == "MIT NON-AI AND Bitstream Vera":
+                    self.assertEqual(row["notice"], "notices/german-mixed-ocr.md")
+                    self.assertIn("dejavu-LICENSE.txt", (source / row["notice"]).read_text())
+                    self.assertTrue((source / "notices/dejavu-LICENSE.txt").is_file())
                 if row["rights"] == "MIT NON-AI AND LittleCMS profile notice":
                     self.assertEqual(row["notice"], "notices/srgb-field-chart.md")
                 if row["rights"] == "CC0-1.0 AND MIT NON-AI":
