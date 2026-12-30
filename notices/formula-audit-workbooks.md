@@ -1,0 +1,5 @@
+# Fictional formula audit workbooks
+
+`workshop-documents/formula-audit-xlsx`, `workshop-documents/formula-audit-xls`, and their checklist are original fictional material under this repository's [MIT NON-AI terms](../LICENSE). The XLSX was authored using openpyxl 3.1.5, which includes an MIT-licensed default Office theme; see the [existing workbook notice](workbook-synthetic-cc0.md) for its attribution. LibreOffice 24.8.5.2 exported the XLSX to Excel 97 XLS in an isolated profile. LibreOffice recalculated the XLS, while openpyxl left the XLSX formula caches empty.
+
+The XLSX contains standard workbook, sheet, style, theme and metadata parts; its author is the fictional `Variety Corpus`. The XLS has a workbook stream and standard metadata streams, and the same fictional author. This limited inspection is not a complete binary privacy review. Local SheetJS 0.20.3 recovered seven XLS formulas, cached results and the error-versus-literal distinction; this is not proof of comprehensive XLS support or customer-ready integration.
