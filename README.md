@@ -50,6 +50,8 @@ The silent variable-frame-rate MP4 is a generated test pattern, not a camera rec
 
 The portrait video has non-square pixels. On 30 December 2026, Treaner's older source worker and the local Dev bundle worker skipped it with a clear message and kept the original. A separate [source change](https://github.com/Belalkf/treaner/tree/codex/media-pixel-aspect-20261230) saved a smaller copy at 1 Mbit/s with the same display shape. That change is not in the checked Dev bundle; installed-app and visible UI behavior remain unverified.
 
+On 30 December 2026, source worker `df49e52f1` saved a smaller copy of `structure/rotated-exif` with the same displayed dimensions and kept the original. It skipped `structure/cmyk-chart`, `extended/depth-labels`, `extended/mixed-pages`, `extended/motion-bars` and the already-small `structure/indexed-alpha` with reasons, leaving all originals unchanged. This checks automatic compression only, not full color accuracy, other settings or installed UI. A separate [Web source change](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) translates the observed skip reasons into German.
+
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
