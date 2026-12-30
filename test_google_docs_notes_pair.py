@@ -30,5 +30,21 @@ class GoogleDocsNotesPairTests(unittest.TestCase):
             self.assertIn('word/comments.xml', before.namelist())
 
 
+    def test_only_text_inside_one_tracked_insertion_changes(self):
+        with ZipFile(ROOT / 'google-docs-review-notes.docx') as before, \
+                ZipFile(ROOT / 'google-docs-review-insertion-changed.docx') as after:
+            self.assertEqual(before.namelist(), after.namelist())
+            changed = [name for name in before.namelist() if before.read(name) != after.read(name)]
+            self.assertEqual(changed, ['word/document.xml'])
+            old = b'Should this sentence say more?'
+            new = b'Should this sentence explain the date?'
+            data = before.read(changed[0])
+            self.assertEqual(data.count(old), 1)
+            self.assertEqual(data.replace(old, new), after.read(changed[0]))
+            insertion = list(ET.fromstring(data).iter(W + 'ins'))
+            self.assertEqual(len(insertion), 1)
+            self.assertEqual(''.join(n.text or '' for n in insertion[0].iter(W + 't')), old.decode())
+
+
 if __name__ == '__main__':
     unittest.main()
