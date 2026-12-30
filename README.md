@@ -150,4 +150,3 @@ The fictional [formula audit pair and checklist](samples/workshop-documents/form
 `workshop-documents/formula-audit-changed-xlsx` changes only Orders D5 formula text; both XLSX files have empty formula caches. Treaner source `8d115f582` reported exactly one formula change and saved the two expressions in English and German. It does not calculate the formulas; installed-interface acceptance remains open.
 
 `documents/grouped-counts` covers fictional grouped numbers without currency. Source Summary `4f0b9b966` flagged a simulated summary that dropped the first group and included the original count in English and German report text. Literal number checks cannot establish meaning when the same smaller number also appears elsewhere; real-model and installed-interface behavior remain unverified.
-
