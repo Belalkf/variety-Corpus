@@ -39,6 +39,7 @@ class FormulaAuditTests(unittest.TestCase):
                 cells.append(struct.unpack_from('<HH', data, offset + 4))
             offset += 4 + length
         self.assertEqual(offset, len(data))
+        self.assertEqual(len(cells), 7)
         self.assertEqual(set(cells), {(1, 3), (1, 4), (2, 3), (2, 4), (3, 3), (4, 3), (5, 3)})
 
 
