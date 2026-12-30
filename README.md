@@ -12,7 +12,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Extended](samples/extended) | MIME mail with an inline image and a Unicode attachment name, calendar alarm, vCard 3 and a two-contact vCard 4, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, repeated and reversed-word comparison pairs, tagged audio, WebM and MOV, and a real portrait video with non-square pixels |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
 | [Documents and records](samples/documents-and-records) | Mixed Markdown, a paired preview checklist and UTF-8 BOM notes, fillable, encrypted, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, formula-prefix CSV variants, and table and JSON Lines edge cases |
-| [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
+| [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, PPTX and ODP slides with notes, and a PPTX pair differing only in one speaker note |
 | [Legacy Office exports](samples/legacy-office) | WordPerfect 6.1 RTF and LibreOffice 7 exports with ODF 1.3 metadata |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
 
@@ -32,6 +32,8 @@ The field-observations JSON and YAML have the same values; the YAML also uses an
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
 
 The Markdown checklist pair changes one table value, one task state and one code line.
+
+The workshop PPTX pair changes one speaker note; all other ZIP members, including slide content, are byte-identical. On 30 December 2026, Treaner's source Compare worker reported zero changed text groups and warned that speaker notes were excluded. Installed-app behavior remains unverified.
 
 On 30 December 2026, Treaner's source table writer added an apostrophe to `documents-and-records/formula-like-cell`. LibreOffice 24.8.5.2 opened the value as text, kept it when saving CSV and reopened it as text. This does not establish Excel behavior.
 
