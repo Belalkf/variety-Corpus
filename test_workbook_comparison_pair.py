@@ -25,3 +25,16 @@ def test_workbook_pair_keeps_other_parts_and_updates_caches():
             series = chart.findall('.//c:barChart/c:ser', CHART)
             cached = [[point.find('c:v', CHART).text for point in s.findall('.//c:numCache/c:pt', CHART)] for s in series]
             assert cached == [[expected[0], '5'], [expected[1], expected[2]]]
+
+
+def test_chart_color_pair_changes_one_chart_value_only():
+    with ZipFile(ROOT / 'order-chart-rich.xlsx') as before, ZipFile(ROOT / 'order-chart-color-changed.xlsx') as after:
+        names = set(before.namelist())
+        assert names == set(after.namelist())
+        changed = {name for name in names if before.read(name) != after.read(name)}
+        assert changed == {'xl/charts/chart1.xml'}
+        old = before.read('xl/charts/chart1.xml')
+        new = after.read('xl/charts/chart1.xml')
+        color = b'<a:srgbClr val="004586"/>'
+        assert old.count(color) == 1
+        assert new == old.replace(color, b'<a:srgbClr val="B33220"/>')
