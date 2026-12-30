@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field report — fictional sample</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #667; padding: .35rem; text-align: start; }
+    .status { border-inline-start: .25rem solid #285; padding-inline-start: .5rem; }
+    @media (prefers-color-scheme: dark) { body { background: #182126; color: #eef4f1; } }
+  </style>
+</head>
+<body>
+  <header><h1>Field report</h1><p>Fictional sample · <time datetime="2026-03-08">8 March 2026</time></p></header>
+  <nav aria-label="On this page"><a href="#notes">Readings</a> · <a href="#notes">Notes</a></nav>
+  <main>
+    <section id="readings" aria-labelledby="reading-title">
+      <h2 id="reading-title">Supply readings</h2>
+      <table>
+        <caption>Water at the two stations</caption>
+        <thead><tr><th rowspan="2" scope="col">Station</th><th colspan="2" scope="colgroup">Amount</th></tr>
+          <tr><th scope="col">Litres</th><th scope="col">State</th></tr></thead>
+        <tbody><tr><th scope="row">East &amp; north</th><td>10</td><td>Needs review</td></tr>
+          <tr><th scope="row">West</th><td>8</td><td>Ready</td></tr></tbody>
+      </table>
+      <p class="status">Status: <strong>Needs review</strong></p>
+      <details open><summary>Check list</summary><ol start="3">
+        <li>Read the meter.<ul><li>Keep the unit visible.</li></ul></li>
+        <li>Check the seal.</li>
+      </ol></details>
+    </section>
+    <section id="notes"><h2>Notes</h2>
+      <p>Station label: <bdi lang="ar">محطة النهر</bdi> — item <code>A&amp;B-04</code>.</p>
+      <p lang="ar" dir="rtl">القراءة التالية بعد المراجعة.</p>
+      <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30" role="img" aria-label="A rising level">
+        <path d="M5 25 L35 18 L65 20 L95 5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg><figcaption>Fictional level trend</figcaption></figure>
+      <pre><code>&lt;reading unit="L"&gt;10&lt;/reading&gt;</code></pre>
+      <dl><dt>Source</dt><dd>Fictional test data</dd><dt>Review</dt><dd>Local only</dd></dl>
+      <template><p>Template text is not part of the rendered report.</p></template>
+    </section>
+    <form><fieldset disabled><legend>Example control</legend><label>Comment <input value="Sample only"></label></fieldset></form>
+  </main>
+  <footer><small>No real people, locations or measurements.</small></footer>
+</body>
+</html>

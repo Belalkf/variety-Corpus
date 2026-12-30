@@ -59,6 +59,14 @@ class HtmlFieldReportTests(unittest.TestCase):
                                     '        <li>Check the seal.</li>\n        <li>Record the final amount.</li>\n')
         self.assertEqual(after, expected)
 
+    def test_link_only_partner_keeps_every_other_byte(self):
+        before = (ROOT / 'field-report-before.html').read_bytes()
+        after = (ROOT / 'field-report-link-changed.html').read_bytes()
+        old = b'<a href="#readings">Readings</a>'
+        new = b'<a href="#notes">Readings</a>'
+        self.assertEqual(before.count(old), 1)
+        self.assertEqual(after, before.replace(old, new))
+
 
 if __name__ == '__main__':
     unittest.main()

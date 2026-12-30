@@ -41,6 +41,8 @@ The Markdown checklist pair changes one table value, one task state and one code
 
 The fictional HTML field-report pair changes a table row, status, list item and escaped XML example. On 30 December 2026, Treaner Tools source at `2bac4435a` (with an unrelated Combine edit in its checkout) reported all four changes and saved a report warning that layout, link addresses and external content are outside the comparison. The input hashes stayed unchanged; browser rendering and the installed interface were not checked.
 
+`structure/field-report-link-changed` changes only one internal link target from the earlier report. The same source command reported zero changed text groups and warned that link addresses are excluded. This checks an explicit limitation, not link comparison.
+
 The fictional `documents/summary-pool-notice` and `documents/summary-workshop-notice-de` are the English and German inputs from Treaner's real-model tests. On 30 December 2026, Dev `139b548d2` produced and saved a separate local-model result for each in one batch. The checked dates and instructions stayed with the right source, including the German negation. The English wording was awkward and the German result largely repeated its input; this is not a general quality or installed-interface check.
 
 The same Dev worker searched both inputs together for `west desk` and `Rückgabebox`, cited the relevant source in each search and saved reports that reopened with those passages. Input hashes stayed unchanged. This was a keyword and report check without a model or visible interface; it does not establish answer quality.
