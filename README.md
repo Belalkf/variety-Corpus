@@ -57,6 +57,8 @@ The generated `extended/rotated-90-test-pattern` simulates phone rotation with a
 
 The generated `extended/truncated-video` has a readable index but is deliberately cut short; it is not naturally damaged footage. Source `fa792b375` and Dev worker `bcc2cbd90f5a` failed without creating a copy and kept the input. This checks one incomplete file, not all video damage or installed UI.
 
+A Treaner Tools batch containing `extended/vfr-impulse-audio` and `extended/truncated-video` saved the first and failed the second. Its earlier command returned exit code 0 for that partial result. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) returns exit code 1 and `complete: false` while keeping the successful copy. The installed tool remains unverified.
+
 The generated `extended/truncated-photo` has a readable JPEG header but cannot be fully decoded. Source `f69b3f26c` and Dev worker `bcc2cbd90f5a` failed without a copy and kept the input, but exposed a technical decoder error. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) gives a plain-language explanation. This checks one artificial damage case, not installed UI or all damaged photos.
 
 The portrait video has non-square pixels. On 30 December 2026, Treaner's older source worker and the local Dev bundle worker skipped it with a clear message and kept the original. A separate [source change](https://github.com/Belalkf/treaner/tree/codex/media-pixel-aspect-20261230) saved a smaller copy at 1 Mbit/s with the same display shape. That change is not in the checked Dev bundle; installed-app and visible UI behavior remain unverified.
