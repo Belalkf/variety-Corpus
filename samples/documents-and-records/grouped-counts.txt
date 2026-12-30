@@ -1,0 +1,6 @@
+Fictional depot activity
+
+North processed 1 250 orders.
+South processed 2 400 orders.
+East processed 3 750 orders.
+The full network processed 1 250 000 orders over the fictional year.
