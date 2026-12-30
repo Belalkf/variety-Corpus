@@ -41,7 +41,7 @@ The Markdown checklist pair changes one table value, one task state and one code
 
 The fictional HTML field-report pair changes a table row, status, list item and escaped XML example. On 30 December 2026, Treaner Tools source at `2bac4435a` (with an unrelated Combine edit in its checkout) reported all four changes and saved a report warning that layout, link addresses and external content are outside the comparison. The input hashes stayed unchanged; browser rendering and the installed interface were not checked.
 
-Dev worker `139b548d2` searched those reports together without a model: it cited each version's different table row, found their Arabic station label, and cited the later report for its added list item. The three saved reports reopened; inputs stayed unchanged. This does not establish model-answer quality or an attended UI journey.
+Dev worker `139b548d2` searched those reports together without a model: it cited each version's different table row, found their Arabic station label, and cited the later report for its added list item. The three saved reports reopened. A separate search for a word found only inside the first report's HTML template returned no passage; a later visible-text search succeeded. Inputs stayed unchanged. This does not establish model-answer quality or an attended UI journey.
 
 `structure/field-report-link-changed` changes only one internal link target from the earlier report. The same source command reported zero changed text groups and warned that link addresses are excluded. This checks an explicit limitation, not link comparison.
 
