@@ -61,6 +61,8 @@ For `extended/fictional-gps`, source `df49e52f1` and Dev worker `bcc2cbd90f5a` s
 
 The fictional `extended/srgb-field-chart` has a generated sRGB ICC profile and 300 dpi print density. Source `90973f5ea` and Dev worker `bcc2cbd90f5a` saved smaller copies with matching dimensions, ICC bytes and reported density, leaving the input unchanged. This does not establish visual color fidelity, other profiles or installed UI behavior.
 
+The two `extended/pcm-impulse` WAV files contain the same synthetic, non-musical 24-bit stereo test signal; one adds a fictional RIFF title. Source `90973f5ea` and Dev worker `bcc2cbd90f5a` saved a 68,510-byte FLAC copy of the plain 576,044-byte file; independently decoded PCM matched exactly. Both safely skipped the metadata-bearing file and kept the originals. This checks one synthetic signal, not real recordings or installed UI.
+
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
