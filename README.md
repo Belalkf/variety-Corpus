@@ -29,6 +29,7 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
 The field-observations JSON and YAML have the same values; the YAML also uses an alias. The changed JSON alters one nested amount. Their large integer is above JavaScript's safe integer range, so a tool must not silently round it.
+On 30 December 2026, Treaner source `0a43c38ac` streamed and saved the JSON with its exact large integer, quoted leading zeros and Arabic text; it explicitly refused the YAML anchor. Both inputs stayed unchanged. This checks the source extraction worker, not the installed interface.
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
 
 The Markdown checklist pair changes one table value, one task state and one code line.
