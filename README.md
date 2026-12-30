@@ -28,7 +28,7 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
-On 30 December 2026, the independent `icalendar` 6.3.2 parser read all four calendar samples, including the moved instance and alarm. It also read two events made by Treaner source `df49e52f1`, preserving Arabic text, escaped characters, line folds, the exclusive all-day end and Berlin's UTC time. This did not test recurrence expansion or an installed calendar app.
+On 30 December 2026, the independent `icalendar` 6.3.2 parser read all four calendar samples, including the moved instance and alarm. It also read two events made by Treaner source `df49e52f1`, preserving Arabic text, escaped characters, line folds, the exclusive all-day end and Berlin's UTC time. Separately, `recurring-ical-events` 3.10.3 expanded the zoned sample to the three expected dates, including the moved event, exclusion and clock change. This did not test an installed calendar app or recurrence in Treaner.
 
 The field-observations JSON and YAML have the same values; the YAML also uses an alias. The changed JSON alters one nested amount. Their large integer is above JavaScript's safe integer range, so a tool must not silently round it.
 On 30 December 2026, Treaner source `0a43c38ac` streamed and saved the JSON with its exact large integer, quoted leading zeros and Arabic text; it explicitly refused the YAML anchor. Both inputs stayed unchanged. This checks the source extraction worker, not the installed interface.
