@@ -14,8 +14,13 @@ def test_fictional_batch_has_distinct_sources_and_review_facts():
 
 def test_translation_review_links_sources_and_covers_critical_meanings():
     review = (ROOT / 'notice-translation-review.md').read_text(encoding='utf-8')
-    for name in ('summary-pool-notice.txt', 'summary-workshop-notice-de.txt'):
+    for name in ('summary-pool-notice.txt', 'summary-workshop-notice-de.txt', 'translation-context-de.txt'):
         assert f']({name})' in review and (ROOT / name).is_file()
     assert all(value in review for value in ('Leihschlüssel', 'Westschalter', '5. Juni 2027', '12. Juni 2027',
                                               'service counter', 'never into the return box',
                                               '12 March 2027', '19 March 2027', 'not the only correct wording'))
+    context = (ROOT / 'translation-context-de.txt').read_text(encoding='utf-8')
+    assert all(value in context for value in ('Prüfung durch das Team', 'Software', 'Studentin',
+                                               'INV-2042', '1.250,50 €', 'https://example.invalid/info', '{name}'))
+    assert all(value in review for value in ('review by the team', 'software is ready for testing',
+                                              'student is ready for the exam', '€1,250.50', '{name}'))

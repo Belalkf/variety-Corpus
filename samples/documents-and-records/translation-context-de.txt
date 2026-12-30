@@ -1,0 +1,4 @@
+Der Entwurf ist zur Prüfung durch das Team bereit.
+Die Software ist bereit zum Testen.
+Die Studentin ist bereit für die Prüfung.
+Rechnung INV-2042: 1.250,50 €; Kontakt: https://example.invalid/info; Hallo {name}.
