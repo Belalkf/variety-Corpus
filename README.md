@@ -154,3 +154,5 @@ The fictional [formula audit pair and checklist](samples/workshop-documents/form
 On the Markdown preview checklist, Treaner source `17184dc3e` stopped a real local Summary job after its owned model process started. The job produced no report, left the source unchanged and closed its worker, model processes and socket. This checks cancellation and cleanup, not generated-content quality or installed UI.
 
 In a two-file source Summary batch, the real local test model completed the pool notice before Stop interrupted the Markdown checklist. Source `17184dc3e` kept the first result available, saved and reopened its report, kept both inputs unchanged, and closed the owned model processes and socket. This checks batch state and cleanup, not generated-content quality or installed UI.
+
+Treaner source `17184dc3e` used an installed local English-to-German package on `extended/reversed-words-before` and was stopped after translation began. It confirmed no output or report, preserved the source and closed the worker. This checks cancellation, not translation quality, redistribution rights or installed UI.
