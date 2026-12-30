@@ -19,7 +19,9 @@ class VerifyTests(unittest.TestCase):
             if row["notice"] == "LICENSE":
                 self.assertEqual(row["rights"], "MIT NON-AI")
             else:
-                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0"})
+                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0", "MIT NON-AI AND LittleCMS profile notice"})
+                if row["rights"] == "MIT NON-AI AND LittleCMS profile notice":
+                    self.assertEqual(row["notice"], "notices/srgb-field-chart.md")
                 if row["rights"] == "Apache-2.0 AND CC0-1.0":
                     notice = (source / row["notice"]).read_text()
                     self.assertIn("portone-apache-2.0.txt", notice)

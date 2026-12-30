@@ -59,6 +59,8 @@ The fictional `structure/transparent-dashboard` covers a larger PNG with transpa
 
 For `extended/fictional-gps`, source `df49e52f1` and Dev worker `bcc2cbd90f5a` saved a smaller copy without the input's fictional GPS and camera EXIF, but did not warn. Both kept the original. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) warns before ordinary photo compression and in saved results; it does not preserve those EXIF fields. Installed UI remains unverified.
 
+The fictional `extended/srgb-field-chart` has a generated sRGB ICC profile and 300 dpi print density. Source `90973f5ea` and Dev worker `bcc2cbd90f5a` saved smaller copies with matching dimensions, ICC bytes and reported density, leaving the input unchanged. This does not establish visual color fidelity, other profiles or installed UI behavior.
+
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
