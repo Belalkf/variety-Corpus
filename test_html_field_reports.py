@@ -67,6 +67,16 @@ class HtmlFieldReportTests(unittest.TestCase):
         self.assertEqual(before.count(old), 1)
         self.assertEqual(after, before.replace(old, new))
 
+    def test_hidden_content_partner_distinguishes_css_and_attribute(self):
+        before = (ROOT / 'field-report-before.html').read_text(encoding='utf-8')
+        hidden = (ROOT / 'field-report-hidden-content.html').read_text(encoding='utf-8')
+        expected = before.replace('    .status {', '    .concealed { display: none; }\n    .status {')
+        expected = expected.replace('    <section id="notes"><h2>Notes</h2>',
+                                    '    <section id="notes"><h2>Notes</h2>\n'
+                                    '      <p class="concealed">Cobalt lantern is a fictional draft.</p>\n'
+                                    '      <p hidden>Amber orchard is a fictional draft.</p>')
+        self.assertEqual(hidden, expected)
+
 
 if __name__ == '__main__':
     unittest.main()
