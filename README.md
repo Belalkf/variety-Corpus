@@ -32,6 +32,7 @@ The field-observations JSON and YAML have the same values; the YAML also uses an
 On 30 December 2026, Treaner source `0a43c38ac` streamed and saved the JSON with its exact large integer, quoted leading zeros and Arabic text; it explicitly refused the YAML anchor. Both inputs stayed unchanged. This checks the source extraction worker, not the installed interface.
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
 A fourth file changes only an XML comment and processing instruction. Source `1093d9b35` and Dev worker `bcc2cbd90f5a` reported no data changes without a saved warning. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/xml-comparison-scope-20261230) warns in review and reports; it does not yet compare that markup. Installed UI remains unverified.
+The YAML comment pair changes only a trailing comment and keeps hash signs inside quoted and block text. Baseline source and Dev worker reported zero data changes without a saved warning. The same [source fix](https://github.com/Belalkf/treaner/tree/codex/xml-comparison-scope-20261230) warns in review and reports; YAML comment changes are not yet compared. Installed UI remains unverified.
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
