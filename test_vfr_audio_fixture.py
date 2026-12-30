@@ -22,7 +22,10 @@ class VfrAudioTests(unittest.TestCase):
         self.assertEqual([(s['codec_name'], s['channels'], s['sample_rate']) for s in stream], [('aac', 2, '48000')])
         pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(combined), '-map', '0:a:0', '-f', 's16le', '-'], timeout=30)
         values = array.array('h'); values.frombytes(pcm)
-        self.assertGreater(max(map(abs, values)), 100)
+        left, right = values[::2], values[1::2]
+        self.assertGreater(max(map(abs, left)), 100)
+        self.assertGreater(max(map(abs, right)), 100)
+        self.assertLess(sum(a * b for a, b in zip(left, right)), 0)
 
 
 if __name__ == '__main__':
