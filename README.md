@@ -33,7 +33,7 @@ The field-readings XML pair uses different prefixes for the same namespaces; a t
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
-The workshop PPTX pair changes one speaker note; all other ZIP members, including slide content, are byte-identical. On 30 December 2026, Treaner's source Compare worker reported zero changed text groups and warned that speaker notes were excluded. Installed-app behavior remains unverified.
+The workshop PPTX pair changes one speaker note; all other ZIP members, including slide content, are byte-identical. On 30 December 2026, Treaner's source and local Dev bundle workers reported zero changed text groups and warned that speaker notes were excluded. The Dev executable SHA-256 began `bcc2cbd90f5a`; installed-app and visible UI behavior remain unverified.
 
 On 30 December 2026, Treaner's source table writer added an apostrophe to `documents-and-records/formula-like-cell`. LibreOffice 24.8.5.2 opened the value as text, kept it when saving CSV and reopened it as text. This does not establish Excel behavior.
 
