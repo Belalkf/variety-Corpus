@@ -31,6 +31,8 @@ The field-readings XML pair uses different prefixes for the same namespaces; a t
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
+The portrait video has non-square pixels. On 30 December 2026, Treaner's source worker at `90013133d` skipped it with a clear message and kept the original. It did not produce a compressed copy; installed-app behavior remains unverified.
+
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
