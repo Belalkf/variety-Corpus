@@ -118,6 +118,8 @@ For `extended/large-comparison-before` and `extended/large-comparison-after`, so
 
 The fictional `structure/transparent-dashboard` covers a larger PNG with transparent, translucent and opaque pixels. Source worker `df49e52f1` saved an automatic WebP copy of 9,232 bytes from the 28,309-byte input, keeping dimensions and every alpha value; choosing JPEG produced a safe refusal without a copy. The input hash stayed unchanged. Color fidelity, installed UI and other settings remain unverified.
 
+For `extended/animated-alpha-png`, source worker `ec9a30280` skipped compression with a multiple-frame reason, saved no copy and kept the original. This is safe refusal for this APNG sample, not animated-image compression or installed-interface acceptance.
+
 For `extended/fictional-gps`, source `df49e52f1` and Dev worker `bcc2cbd90f5a` saved a smaller copy without the input's fictional GPS and camera EXIF, but did not warn. Both kept the original. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) warns before ordinary photo compression and in saved results; it does not preserve those EXIF fields. Installed UI remains unverified.
 
 The fictional `extended/srgb-field-chart` has a generated sRGB ICC profile and 300 dpi print density. Source `90973f5ea` and Dev worker `bcc2cbd90f5a` saved smaller copies with matching dimensions, ICC bytes and reported density, leaving the input unchanged. This does not establish visual color fidelity, other profiles or installed UI behavior.
