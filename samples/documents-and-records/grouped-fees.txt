@@ -1,0 +1,6 @@
+Fictional service fees — internal example
+
+The North branch fee is 1 250,50 € for the full annual service.
+The South branch fee is 2 400,00 € for the same service.
+The East branch fee is 3 750,25 € for the same service.
+Payment is due by 30 September 2027. These amounts are examples, not real invoices.
