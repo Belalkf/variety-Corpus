@@ -23,6 +23,19 @@ class GermanMixedOcrTests(unittest.TestCase):
         self.assertNotIn('/Author', pdf.metadata)
         self.assertNotIn('/CreationDate', pdf.metadata)
 
+    def test_selectable_and_same_raster_are_on_one_page(self):
+        root = Path(__file__).parent / 'samples/documents-and-records'
+        original = PdfReader(root / 'german-mixed-ocr.pdf')
+        combined = PdfReader(root / 'german-same-page-ocr.pdf')
+        self.assertEqual(len(combined.pages), 1)
+        page = combined.pages[0]
+        self.assertEqual(page.extract_text().strip(), 'Selectable cover page 1')
+        original_image, = original.pages[1].images
+        combined_image, = page.images
+        self.assertEqual(combined_image.image.tobytes(), original_image.image.tobytes())
+        self.assertNotIn('/Author', combined.metadata)
+        self.assertNotIn('/CreationDate', combined.metadata)
+
 
 if __name__ == '__main__':
     unittest.main()
