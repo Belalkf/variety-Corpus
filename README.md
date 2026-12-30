@@ -11,7 +11,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 | [Structure](samples/structure) | HTML and XHTML, related HTML reports, related JSON, YAML and XML states, a JSON Lines event stream, mixed-value NDJSON, GeoJSON with a polygon hole, calendars, Python, notebooks with rich output and errors, related SQL tables with an audit trigger, mixed ZIP storage, misnamed and truncated images and PDFs, and media |
 | [Extended](samples/extended) | MIME mail with an inline image and a Unicode attachment name, calendar alarm, vCard 3 and a two-contact vCard 4, SVG, AVIF, animated GIF, PNG and WebP, a 17.1 MP one-pixel image pair, multi-size ICO, mixed-page TIFF, multi-page QR TIFF and PDF, repeated and reversed-word comparison pairs, tagged audio, WebM and MOV, and a real portrait video with non-square pixels |
 | [Containers and config](samples/containers-and-config) | AVI, M4V, Matroska with subtitles, WMV, INI, TOML and a multiline log |
-| [Documents and records](samples/documents-and-records) | Mixed Markdown, a paired preview checklist and UTF-8 BOM notes, fillable, encrypted, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, and table and JSON Lines edge cases |
+| [Documents and records](samples/documents-and-records) | Mixed Markdown, a paired preview checklist and UTF-8 BOM notes, fillable, encrypted, minimal and image-only scanned PDF, OpenDocument, mixed UTF-16 line endings, a repeated-word DOCX pair, sparse and repeated workbooks, formula-prefix CSV variants, and table and JSON Lines edge cases |
 | [Workshop documents](samples/workshop-documents) | Writer and Word edits, Calc and Excel tables, and PPTX and ODP slides with notes |
 | [Legacy Office exports](samples/legacy-office) | WordPerfect 6.1 RTF and LibreOffice 7 exports with ODF 1.3 metadata |
 | [HTML recovery](samples/html-recovery) | Malformed links, implied list-item endings and misplaced text in a table |
@@ -34,6 +34,8 @@ The field-readings XML pair uses different prefixes for the same namespaces; a t
 The Markdown checklist pair changes one table value, one task state and one code line.
 
 On 30 December 2026, Treaner's source table writer added an apostrophe to `documents-and-records/formula-like-cell`. LibreOffice 24.8.5.2 opened the value as text, kept it when saving CSV and reopened it as text. This does not establish Excel behavior.
+
+For `documents-and-records/formula-prefix-variants`, the source writer saved all 16 rows and the same LibreOffice version opened none as formulas. Its default import changed `0042` to the number `42` and changed a CR inside one cell to LF. The CSV source and Treaner copy kept those original characters; other spreadsheet apps and import settings may differ.
 
 The portrait video has non-square pixels. On 30 December 2026, Treaner's source worker at `90013133d` skipped it with a clear message and kept the original. It did not produce a compressed copy; installed-app behavior remains unverified.
 

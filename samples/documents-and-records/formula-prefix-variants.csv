@@ -1,0 +1,18 @@
+id,value
+ascii-equals,=1+2
+ascii-plus,+1
+ascii-minus,-1
+ascii-at,@item
+leading-space, =1+2
+leading-tab,	=1+2
+leading-cr,"=1+2"
+leading-lf,"
+=1+2"
+fullwidth-equals,＝1+2
+fullwidth-plus,＋1
+fullwidth-minus,－1
+fullwidth-at,＠item
+leading-bom,﻿=1+2
+literal-apostrophe,'=1+2
+quoted-punctuation,"safe,""quoted"",=1+2"
+leading-zero-id,0042

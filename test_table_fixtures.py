@@ -20,3 +20,18 @@ class TableFixtureTests(unittest.TestCase):
             rows = list(csv.reader(stream))
         self.assertEqual(rows, [['id', 'formula'], ['1', '=1+2'], ['2', 'plain']])
         self.assertIn('CC0 1.0', (root / 'notices/table-synthetic-cc0.md').read_text())
+
+    def test_formula_prefix_variants_keep_controls_and_unicode(self):
+        path = Path(__file__).parent / 'samples/documents-and-records/formula-prefix-variants.csv'
+        with path.open(encoding='utf-8', newline='') as stream:
+            rows = dict(list(csv.reader(stream))[1:])
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(rows['leading-space'], ' =1+2')
+        self.assertEqual(rows['leading-tab'], '\t=1+2')
+        self.assertEqual(rows['leading-cr'], '\r=1+2')
+        self.assertEqual(rows['leading-lf'], '\n=1+2')
+        self.assertEqual(rows['leading-bom'], '\ufeff=1+2')
+        self.assertEqual(rows['fullwidth-equals'], '＝1+2')
+        self.assertEqual(rows['literal-apostrophe'], "'=1+2")
+        self.assertEqual(rows['quoted-punctuation'], 'safe,"quoted",=1+2')
+        self.assertEqual(rows['leading-zero-id'], '0042')
