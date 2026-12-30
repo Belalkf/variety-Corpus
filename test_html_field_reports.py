@@ -77,6 +77,15 @@ class HtmlFieldReportTests(unittest.TestCase):
                                     '      <p hidden>Amber orchard is a fictional draft.</p>')
         self.assertEqual(hidden, expected)
 
+    def test_long_report_keeps_every_record_and_the_late_marker(self):
+        text = (ROOT / 'long-html-late-marker.html').read_text(encoding='utf-8')
+        lines = text.splitlines()
+        self.assertEqual(lines[2], '<p>Blue box.</p>')
+        self.assertEqual(lines[3:21003], [f'<p>Routine record {i:05d}.</p>' for i in range(1, 21001)])
+        self.assertEqual(lines[21003], '<p>Cobalt lantern at the last line.</p>')
+        self.assertEqual(lines[21004], '</body></html>')
+        self.assertEqual(len(lines), 21005)
+
 
 if __name__ == '__main__':
     unittest.main()
