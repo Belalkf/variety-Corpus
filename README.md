@@ -158,3 +158,5 @@ In a two-file source Summary batch, the real local test model completed the pool
 Treaner source `17184dc3e` used an installed local English-to-German package on `extended/reversed-words-before` and was stopped after translation began. It confirmed no output or report, preserved the source and closed the worker. This checks cancellation, not translation quality, redistribution rights or installed UI.
 
 On the fictional pool notice, Treaner source `17184dc3e` kept the cited Ask search passage after a real local answer job was stopped, then saved and reopened the search report. The source stayed unchanged and the owned model processes and socket closed. This checks pipeline state and cleanup, not generated-content quality or installed UI.
+
+When an editable copy of the Markdown checklist changed while a real local Summary job was busy, source `17184dc3e` marked the row failed, disabled saving and created no report; the corpus original stayed unchanged. The overall worker status said work finished while the row showed the failure, so visible-interface clarity remains unverified. This checks source-version safety, not model output quality.
