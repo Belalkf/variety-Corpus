@@ -156,3 +156,5 @@ On the Markdown preview checklist, Treaner source `17184dc3e` stopped a real loc
 In a two-file source Summary batch, the real local test model completed the pool notice before Stop interrupted the Markdown checklist. Source `17184dc3e` kept the first result available, saved and reopened its report, kept both inputs unchanged, and closed the owned model processes and socket. This checks batch state and cleanup, not generated-content quality or installed UI.
 
 Treaner source `17184dc3e` used an installed local English-to-German package on `extended/reversed-words-before` and was stopped after translation began. It confirmed no output or report, preserved the source and closed the worker. This checks cancellation, not translation quality, redistribution rights or installed UI.
+
+On the fictional pool notice, Treaner source `17184dc3e` kept the cited Ask search passage after a real local answer job was stopped, then saved and reopened the search report. The source stayed unchanged and the owned model processes and socket closed. This checks pipeline state and cleanup, not generated-content quality or installed UI.
