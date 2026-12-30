@@ -39,6 +39,8 @@ Three additional YAML pairs isolate comments alone, after a root scalar and afte
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
+On 30 December 2026, Treaner source `74869c361` converted `extended/fictional-field-reply` to TXT and Markdown, preserving Arabic and attachment names with a German limitation note; it did not copy attachment content. Cancellation made no copy and the source stayed unchanged. The Dev worker `bcc2cbd90f5a` returned the same preview text and warning; the installed interface was not checked.
+
 The Google Docs producer cases have a tracked insertion, two referenced footnotes and a comment. One derivative changes a footnote sentence; another changes text inside the tracked insertion. Treaner source `0a43c38ac` and Dev worker `bcc2cbd90f5a` reported that change and warned that note positions and tracked changes may be incomplete; the installed interface was not checked. Both workers also reported the insertion-text change, with the same warning that tracked changes may be incomplete. The upstream project sanitized author metadata and replaced its text after Google Docs saved the markup. See the [fixture notice](notices/portone-docx-producer.md) for its source and terms.
 
 The workshop PPTX pair changes one speaker note; all other ZIP members, including slide content, are byte-identical. On 30 December 2026, Treaner's source and local Dev bundle workers reported zero changed text groups and warned that speaker notes were excluded. The Dev executable SHA-256 began `bcc2cbd90f5a`; installed-app and visible UI behavior remain unverified.
