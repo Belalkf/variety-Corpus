@@ -30,5 +30,22 @@ class MotionTimingTests(unittest.TestCase):
             self.assertEqual(durations, [[125, 350], [125, 1250]])
 
 
+    def test_only_animation_loop_count_changes(self):
+        root = Path(__file__).parent / 'samples/extended'
+        before, after = root / 'motion-bars.webp', root / 'motion-bars-loop-changed.webp'
+        a, b = before.read_bytes(), after.read_bytes()
+        self.assertEqual(len(a), len(b))
+        self.assertEqual([i for i, (x, y) in enumerate(zip(a, b)) if x != y], [42])
+        with Image.open(before) as first, Image.open(after) as second:
+            self.assertEqual((first.info['loop'], second.info['loop']), (1, 0))
+            self.assertEqual((first.n_frames, second.n_frames), (2, 2))
+            for i in range(2):
+                first.seek(i); second.seek(i)
+                first.load(); second.load()
+                self.assertEqual(first.info['duration'], second.info['duration'])
+                with ImageChops.difference(first.convert('RGBA'), second.convert('RGBA')) as diff:
+                    self.assertIsNone(diff.getbbox(alpha_only=False))
+
+
 if __name__ == '__main__':
     unittest.main()
