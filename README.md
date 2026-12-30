@@ -31,6 +31,7 @@ The catalog covers selected structures. When adding a sample, record the gap it 
 The field-observations JSON and YAML have the same values; the YAML also uses an alias. The changed JSON alters one nested amount. Their large integer is above JavaScript's safe integer range, so a tool must not silently round it.
 On 30 December 2026, Treaner source `0a43c38ac` streamed and saved the JSON with its exact large integer, quoted leading zeros and Arabic text; it explicitly refused the YAML anchor. Both inputs stayed unchanged. This checks the source extraction worker, not the installed interface.
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
+A fourth file changes only an XML comment and processing instruction. Source `1093d9b35` and Dev worker `bcc2cbd90f5a` reported no data changes without a saved warning. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/xml-comparison-scope-20261230) warns in review and reports; it does not yet compare that markup. Installed UI remains unverified.
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
