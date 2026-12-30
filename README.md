@@ -164,3 +164,5 @@ When an editable copy of the Markdown checklist changed while a real local Summa
 When an editable copy of `extended/reversed-words-before` changed after local translation began, source `71867ce89` required a new review, disabled saving and created no output or report. The corpus original was unchanged and the worker closed. This checks source-version safety, not translation quality or installed UI.
 
 In source Ask `71867ce89`, changing an editable copy of the fictional pool notice during a real local answer rejected the stale evidence and blocked a new save. A search report saved before the change remained intact, the corpus original was unchanged and the owned model processes and socket closed. This checks pipeline state and file safety, not model-output quality or installed UI.
+
+When an editable copy of the 17.1 MP image pair changed during source comparison, Treaner `71867ce89` published no review, disabled saving and created no report. Both corpus originals stayed unchanged and the worker closed. This checks one source-change race, not installed UI or all image formats.
