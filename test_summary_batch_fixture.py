@@ -10,3 +10,12 @@ def test_fictional_batch_has_distinct_sources_and_review_facts():
     assert all(value in pool for value in ('5 June 2027', '12 June 2027', 'west desk', 'lessons must be rebooked'))
     assert all(value in workshop for value in ('12. März 2027', '19. März 2027', 'Rückgabebox', 'nie in die Rückgabebox'))
     assert 'Rückgabebox' not in pool and 'west desk' not in workshop
+
+
+def test_translation_review_links_sources_and_covers_critical_meanings():
+    review = (ROOT / 'notice-translation-review.md').read_text(encoding='utf-8')
+    for name in ('summary-pool-notice.txt', 'summary-workshop-notice-de.txt'):
+        assert f']({name})' in review and (ROOT / name).is_file()
+    assert all(value in review for value in ('Leihschlüssel', 'Westschalter', '5. Juni 2027', '12. Juni 2027',
+                                              'service counter', 'never into the return box',
+                                              '12 March 2027', '19 March 2027', 'not the only correct wording'))
