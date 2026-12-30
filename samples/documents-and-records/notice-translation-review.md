@@ -29,6 +29,6 @@ Source: [translation-context-de.txt](translation-context-de.txt)
 > The draft is ready for review by the team. The software is ready for testing. The student is ready for the exam. Invoice INV-2042: €1,250.50; contact: https://example.invalid/info; hello {name}.
 
 - [ ] Keep the three distinct meanings: document review, software testing and an exam.
-- [ ] Preserve the invoice identifier, the value and currency, the URL and the `{name}` placeholder.
+- [ ] Preserve the invoice identifier, the value and currency, the URL and the `{name}` placeholder. Keeping the original `1.250,50 €` is acceptable; `1,250,50 €` is not a correct conversion.
 
 Review fluency and other errors too. Passing these checks alone does not establish that the translation is suitable for a customer.
