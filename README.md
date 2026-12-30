@@ -57,6 +57,8 @@ On 30 December 2026, source worker `df49e52f1` saved a smaller copy of `structur
 
 The fictional `structure/transparent-dashboard` covers a larger PNG with transparent, translucent and opaque pixels. Source worker `df49e52f1` saved an automatic WebP copy of 9,232 bytes from the 28,309-byte input, keeping dimensions and every alpha value; choosing JPEG produced a safe refusal without a copy. The input hash stayed unchanged. Color fidelity, installed UI and other settings remain unverified.
 
+For `extended/fictional-gps`, source `df49e52f1` and Dev worker `bcc2cbd90f5a` saved a smaller copy without the input's fictional GPS and camera EXIF, but did not warn. Both kept the original. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/media-track-warning-de-20261230) warns before ordinary photo compression and in saved results; it does not preserve those EXIF fields. Installed UI remains unverified.
+
 The two encrypted PDFs use the fictional owner password `owner`. One needs user password `reader`; the other opens without one but still has restrictions. They are test files, not private documents.
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
