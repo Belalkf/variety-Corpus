@@ -1,0 +1,5 @@
+# Combined audio and subtitle test video
+
+[SampleFiles.com](https://samplefiles.com/edge-cases/video/multi-track/) publishes this generated test video under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), including commercial use. The unchanged 2,694,339-byte copy matches the publisher's SHA-256 `1fefe49af528fb148bffbe6be589017370500dabed2857901b285ad59bb14969`. No payment or publisher contact is required under that dedication.
+
+The nine-second Matroska file contains H.264 test-pattern video, two mono AAC tracks tagged English and Spanish, and two SubRip tracks tagged English and Spanish. The subtitle cues are generic sample text. The publisher describes the audio as 440 Hz and 660 Hz test tones; a decoded one-second segment of each had the corresponding dominant frequency. Five sampled video frames showed a generated test pattern, not natural footage or people; this is a limited content check. FFprobe showed generic encoder, language and stream-title tags, with no chapters. See the catalog for the stable ID and hash.
