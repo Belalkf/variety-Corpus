@@ -19,7 +19,11 @@ class VerifyTests(unittest.TestCase):
             if row["notice"] == "LICENSE":
                 self.assertEqual(row["rights"], "MIT NON-AI")
             else:
-                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT"})
+                self.assertIn(row["rights"], {"MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0"})
+                if row["rights"] == "Apache-2.0 AND CC0-1.0":
+                    notice = (source / row["notice"]).read_text()
+                    self.assertIn("portone-apache-2.0.txt", notice)
+                    self.assertTrue((source / "notices/portone-apache-2.0.txt").is_file())
                 if row["rights"] == "CC0-1.0 AND MIT":
                     notice = (source / row["notice"]).read_text()
                     licenses = {".docx": "python-docx-LICENSE.txt", ".xlsx": "openpyxl-LICENSE.txt"}
