@@ -149,6 +149,8 @@ The fictional [formula audit pair and checklist](samples/workshop-documents/form
 
 A source-worker check replaced an editable copy of `documents-and-records/repeated-populated-ods` during a 25,001-row extraction. Treaner rejected the changed source, disabled saving and created no output; both corpus originals stayed unchanged. This checks one race, not the installed interface.
 
+The fictional `workshop-documents/formula-cache-error` and `workshop-documents/formula-cache-text` pair keeps the same formula and displayed result while changing the stored cache type; the text cache is deliberately stale. Earlier Treaner source reported no difference. Source `bd3b8f69c` distinguished the stored error from text and saved reports in English and German; it does not calculate the formula, and cache types can remain unknown for other inputs. Installed UI remains unchecked.
+
 `workshop-documents/formula-audit-changed-xlsx` changes only Orders D5 formula text; both XLSX files have empty formula caches. Treaner source `8d115f582` reported exactly one formula change and saved the two expressions in English and German. It does not calculate the formulas; installed-interface acceptance remains open.
 
 `documents/grouped-counts` covers fictional grouped numbers without currency. Source Summary `4f0b9b966` flagged a simulated summary that dropped the first group and included the original count in English and German report text. Literal number checks cannot establish meaning when the same smaller number also appears elsewhere; real-model and installed-interface behavior remain unverified.

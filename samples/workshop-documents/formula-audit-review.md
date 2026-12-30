@@ -11,3 +11,7 @@ The [Excel workbook](fictional-formula-audit.xlsx) and [Excel 97 export](fiction
 ## Compare a formula-only change
 
 Compare the [XLSX source](fictional-formula-audit.xlsx) with the [formula-only derivative](fictional-formula-audit-changed.xlsx). Only Orders D5 changes: `=D4*'Rates'!$B$2` becomes `=D4*'Rates'!$B$2*2`; both files have empty formula caches. Check that the comparison and saved report identify the changed formula and do not claim to calculate either result.
+
+## Compare saved result types
+
+Compare the [cached error](fictional-formula-cache-error.xlsx) and [cached text](fictional-formula-cache-text.xlsx). Both store the same `=1/0` formula and displayed `#DIV/0!` at Orders D6, but one cache is an error and the other is text. The text cache is deliberately inconsistent with the formula to model an old result. Check that the comparison and saved report distinguish the stored types without claiming to calculate them.

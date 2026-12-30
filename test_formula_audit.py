@@ -58,5 +58,29 @@ class FormulaAuditChangeTests(unittest.TestCase):
             self.assertEqual(a.read(member).replace(old, new), b.read(member))
 
 
+class FormulaCacheKindTests(unittest.TestCase):
+    @unittest.skipUnless(load_workbook, 'Install openpyxl to inspect cached values.')
+    def test_only_stored_cache_type_differs(self):
+        from zipfile import ZipFile
+        before = ROOT/'fictional-formula-cache-error.xlsx'
+        after = ROOT/'fictional-formula-cache-text.xlsx'
+        member = 'xl/worksheets/sheet1.xml'
+        with ZipFile(before) as a, ZipFile(after) as b:
+            self.assertEqual(a.namelist(), b.namelist())
+            self.assertEqual([name for name in a.namelist() if a.read(name) != b.read(name)], [member])
+            old = b'<c r="D6" t="e"><f>1/0</f><v>#DIV/0!</v></c>'
+            new = b'<c r="D6" t="str"><f>1/0</f><v>#DIV/0!</v></c>'
+            self.assertEqual(a.read(member).count(old), 1)
+            self.assertEqual(a.read(member).replace(old, new), b.read(member))
+        for path, kind in ((before, 'e'), (after, 's')):
+            for values_only, expected, expected_kind in ((False, '=1/0', 'f'), (True, '#DIV/0!', kind)):
+                book = load_workbook(path, read_only=True, data_only=values_only)
+                try:
+                    cell = book['Orders']['D6']
+                    self.assertEqual((cell.value, cell.data_type), (expected, expected_kind))
+                finally:
+                    book.close()
+
+
 if __name__ == '__main__':
     unittest.main()
