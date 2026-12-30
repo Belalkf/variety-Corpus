@@ -33,6 +33,7 @@ On 30 December 2026, Treaner source `0a43c38ac` streamed and saved the JSON with
 The field-readings XML pair uses different prefixes for the same namespaces; a third file changes one value. The source also contains mixed text and CDATA.
 A fourth file changes only an XML comment and processing instruction. Source `1093d9b35` and Dev worker `bcc2cbd90f5a` reported no data changes without a saved warning. A separate [source fix](https://github.com/Belalkf/treaner/tree/codex/xml-comparison-scope-20261230) warns in review and reports; it does not yet compare that markup. Installed UI remains unverified.
 The YAML comment pair changes only a trailing comment and keeps hash signs inside quoted and block text. Baseline source and Dev worker reported zero data changes without a saved warning. The same [source fix](https://github.com/Belalkf/treaner/tree/codex/xml-comparison-scope-20261230) warns in review and reports; YAML comment changes are not yet compared. Installed UI remains unverified.
+Three additional YAML pairs isolate comments alone, after a root scalar and after the document-end marker. Source `df49e52f1` reported zero data changes and included the limitation in review, HTML and JSON for each; it did not compare the changed comments.
 
 The Markdown checklist pair changes one table value, one task state and one code line.
 
