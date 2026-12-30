@@ -27,3 +27,18 @@ def test_fictional_reply_structure_and_content():
     assert all(address.addr_spec.endswith('@example.invalid')
                for name in ('From', 'To') for address in message[name].addresses)
     assert b'filename*=' in data and b'/Users/' not in data
+
+
+def test_html_only_message_has_distinct_visibility_cases():
+    data = (SAMPLE.parent / 'fictional-html-hidden.eml').read_bytes()
+    message = BytesParser(policy=policy.default).parsebytes(data)
+    assert not message.defects and not message.is_multipart()
+    assert message.get_content_type() == 'text/html'
+    assert all(address.addr_spec.endswith('@example.invalid')
+               for name in ('From', 'To') for address in message[name].addresses)
+    body = message.get_content()
+    assert '.concealed { display:none; }' in body
+    assert '<p class="concealed">Cobalt lantern is a fictional draft.</p>' in body
+    assert '<p hidden>Amber orchard is a fictional draft.</p>' in body
+    assert not any(part.get_filename() for part in message.walk())
+    assert b'/Users/' not in data and b'\n' not in data.replace(b'\r\n', b'')

@@ -1,0 +1,11 @@
+From: Fictional Desk <desk@example.invalid>
+To: Fictional Reader <reader@example.invalid>
+Subject: Fictional HTML visibility check
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<!doctype html>
+<html><head><style>.concealed { display:none; }</style></head>
+<body><p>Visible notice.</p><p class="concealed">Cobalt lantern is a fictional draft.</p>
+<p hidden>Amber orchard is a fictional draft.</p></body></html>
