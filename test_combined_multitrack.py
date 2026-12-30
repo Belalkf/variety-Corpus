@@ -22,6 +22,13 @@ class CombinedMultitrackTests(unittest.TestCase):
                           ('subtitle', 'subrip'), ('subtitle', 'subrip')])
         self.assertEqual([s['tags']['language'] for s in streams[1:]], ['eng', 'spa', 'eng', 'spa'])
         self.assertEqual(result['chapters'], [])
+        raw = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 's', '-show_packets',
+                                       '-show_entries', 'packet=stream_index,pts_time,duration_time',
+                                       '-of', 'json', str(SOURCE)], timeout=15)
+        packets = json.loads(raw)['packets']
+        for stream in (3, 4):
+            self.assertEqual([(p['pts_time'], p['duration_time']) for p in packets if p['stream_index'] == stream],
+                             [('1.000000', '3.000000'), ('5.000000', '4.000000')])
 
     @unittest.skipUnless(shutil.which('ffmpeg'), 'Install ffmpeg to inspect track contents.')
     def test_two_distinct_tones_and_subtitles(self):
@@ -40,8 +47,6 @@ class CombinedMultitrackTests(unittest.TestCase):
             subtitles.append(raw.decode('utf-8'))
         self.assertIn('English subtitle', subtitles[0])
         self.assertIn('subtítulo en español', subtitles[1])
-        self.assertIn('00:00:01,021 --> 00:00:04,021', subtitles[0])
-        self.assertIn('00:00:01,021 --> 00:00:04,021', subtitles[1])
 
 
 if __name__ == '__main__':
