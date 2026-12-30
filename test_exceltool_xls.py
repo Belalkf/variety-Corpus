@@ -32,7 +32,7 @@ class ExceltoolXlsTests(unittest.TestCase):
             kind, length = struct.unpack_from('<HH', data, offset)
             offset += 4
             self.assertLessEqual(offset + length, len(data))
-            formulas += kind == 0x0006
+            formulas += kind in {0x0006, 0x0206, 0x0406}
             offset += length
         self.assertEqual(formulas, 0)
 
