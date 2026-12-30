@@ -18,7 +18,7 @@ Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure
 
 After cloning or extracting the repository, verify catalog fields, IDs, hashes and notice paths from the repository root. It rejects symbolic links inside the sample tree and in notice paths. It cannot decide whether a license claim or privacy review is correct.
 
-A limited metadata check on 30 December 2026 examined selected Pillow-readable image tags, PDF author and catalog attachment fields, and Office core creator fields. The values inspected were fictional, generic or software names. This does not cover all embedded content, media or Git history and is not a complete privacy audit.
+A limited metadata check on 30 December 2026 examined selected Pillow-readable image tags, PDF author and catalog attachment fields, Office core creator fields and FFprobe media tags. The values inspected were fictional, generic or software names, except the public creation time in the sunrise video. This does not cover all embedded content, media or Git history and is not a complete privacy audit.
 
 ```sh
 python3 verify.py
