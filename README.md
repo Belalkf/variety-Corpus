@@ -136,6 +136,8 @@ The generated `extended/hdr10-test-pattern` is silent AV1 with 10-bit HDR signal
 
 The generated `extended/rotated-90-test-pattern` simulates phone rotation with a display matrix and mono audio; it is not phone footage. At 1 Mbit/s, source `fa792b375` and Dev worker `bcc2cbd90f5a` saved portrait copies with 300 matching video presentation times and audio whose aligned decoded correlation was 1.0; the input stayed unchanged. A sampled 360-pixel frame had mean channel differences below 0.94/255. FFmpeg tools were used on both sides; full visual quality and installed UI remain unverified.
 
+`extended/broken-drone-header` is a real damaged WebM header under [CC BY-SA 4.0](notices/broken-drone-header.md); its muxing date was removed. It has no readable frames, unlike the deliberately truncated MP4 below. Treaner Tools source `2c1965b39` refused both the original and the date-removed copy without saving an output; both inputs stayed unchanged. This does not check the installed interface.
+
 The generated `extended/truncated-video` has a readable index but is deliberately cut short; it is not naturally damaged footage. Source `fa792b375` and Dev worker `bcc2cbd90f5a` failed without creating a copy and kept the input. This checks one incomplete file, not all video damage or installed UI.
 
 A Treaner Tools batch containing `extended/vfr-impulse-audio` and `extended/truncated-video` saved the first and failed the second. Its earlier command returned exit code 0 for that partial result. A separate [source fix](https://github.com/Belalkf/treaner/tree/main) returns exit code 1 and `complete: false` while keeping the successful copy. The installed tool remains unverified.
@@ -162,7 +164,7 @@ The two encrypted PDFs use the fictional owner password `owner`. One needs user 
 
 Project fixtures use the [MIT NON-AI license](LICENSE). Earlier releases keep their original MIT terms. The [license template](LICENSE-TEMPLATE) keeps its author's notice. The html5lib fragments keep their [upstream MIT notice](notices/html5lib-tests-LICENSE.txt).
 The Open Preservation Foundation samples keep their [CC0 1.0 dedication](notices/openpreserve-cc0.md). The [synthetic QR pages](notices/qr-synthetic-cc0.md), [PDF input cases](notices/pdf-edge-synthetic-cc0.md), [tables](notices/table-synthetic-cc0.md) and [wording text](notices/wording-synthetic-cc0.md) are also CC0; the DOCX template keeps its MIT licence.
-The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md).
+The World Bank workbook keeps its [attribution and dataset terms](notices/world-bank-country-groups.md). The broken WebM header keeps its separate [CC BY-SA 4.0 terms](notices/broken-drone-header.md).
 The [synthetic workbook notice](notices/workbook-synthetic-cc0.md) covers fictional CC0 data, the openpyxl MIT theme and the expansion size of the larger examples.
 
 The fictional two-page scanned invoice has no text layer. Its [recipe](recipes/scanned-invoice.py) draws text into images; the [font note](notices/aileron-raster-text.md) records its source. On 30 December 2026, hidden WebKit with the Dev `139b548d2` page and worker used locally installed Tesseract to read both pages. English and German interface checks saved text and a report with both page numbers and the original hash; the test checked one identifier per page and their order. File choice and review approval were simulated. Full transcription accuracy and an attended interface check remain open.

@@ -1,4 +1,4 @@
-The fictional pixels and recipe are original corpus material under the repository LICENSE (MIT NON-AI). The independently obtained generator below is MIT-licensed and is not included in this repository.
+The fictional pixels and recipe are original corpus material under ../LICENSE (MIT NON-AI). The independently obtained generator below is MIT-licensed and is not included in this repository.
 
 PyPNG 0.20220715.0 generator
 Copyright (C) 2006 Johann C. Rocholl

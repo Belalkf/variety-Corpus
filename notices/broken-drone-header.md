@@ -1,0 +1,7 @@
+# Broken drone WebM header
+
+[Quahadi's Wikimedia Commons upload](https://commons.wikimedia.org/wiki/File:Spijksedijk_by_drone_0124_D.webm) is the creator's own work under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: Quahadi. The license permits commercial use and requires attribution, indication of changes and the same license for adaptations. This sample is distributed under CC BY-SA 4.0, not the corpus's MIT NON-AI license. The author does not endorse this corpus.
+
+The original was published as a broken file: 741 bytes, source SHA-1 `14ecfdf876f5fac44f29cb4d66fbe6ab2bb76aae` and SHA-256 `84a63e09d98c85666bc6dd35351c7b94e71bac81c6b1145b86311a7f79bfa8d1`. It contains a WebM header declaring a VP8 track but no readable frames; it is not a playable drone recording. FFprobe 8.0 returns end of file rather than reporting a stream.
+
+This copy replaces the 11-byte element at offsets 335–345 inclusive: the original Matroska DateUTC element and its eight-byte value are replaced with an 11-byte EBML Void element. Ten byte values differ within that range. This removes the original muxing date without rebuilding the damaged file. All other bytes and the length match the original. The derivative SHA-256 is in the catalog. [Matroska defines DateUTC](https://www.matroska.org/technical/elements.html); [EBML defines Void](https://www.rfc-editor.org/rfc/rfc8794.html). ExifTool 13.72 found no date, GPS, author or camera fields after the change; this is not a complete audit of unknown data. No audio or video content was recovered.
