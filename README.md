@@ -6,6 +6,8 @@ The fictional [custom VTIMEZONE calendar](samples/structure/custom-vtimezone.ics
 
 The [recurring calendar review guide](samples/structure/zoned-recurring-moved-review.md) gives expected local and UTC times for an excluded and a moved occurrence across daylight saving. It also distinguishes a literal source preview from an expanded calendar view.
 
+The fictional [gapped chapter metadata](samples/extended/gapped-chapters.ffmeta) supplies a long Arabic title and a chapter comment for testing preservation of chapter gaps. Its [notice](notices/gapped-chapters.md) explains how to combine it with the synthetic chaptered video and records a local MP4 conversion that lost details.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
