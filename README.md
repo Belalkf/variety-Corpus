@@ -152,6 +152,10 @@ For `extended/large-comparison-before` and `extended/large-comparison-after`, so
 
 The fictional `structure/transparent-dashboard` covers a larger PNG with transparent, translucent and opaque pixels. Source worker `df49e52f1` saved an automatic WebP copy of 9,232 bytes from the 28,309-byte input, keeping dimensions and every alpha value; choosing JPEG produced a safe refusal without a copy. The input hash stayed unchanged. Color fidelity, installed UI and other settings remain unverified.
 
+The fictional APNG timing pair changes only the second frame delay. Treaner source `55fda7102` reported the 180-to-900 ms difference separately from pixels and saved German HTML and JSON; a separate default image prevents playback comparison. The ICC-profiled pair exposed missing frame durations during profile conversion in that source; a later source fix `351a2a095` preserved the difference. These source results do not prove installed or attended behavior.
+
+`extended/animated-alpha-poster` places an untimed default image before two animation frames. The single-frame APNG and its loop-count pair check that one frame can still have animation timing and playback settings. Tests check chunks, checksums, frame pixels, timing and the embedded profile.
+
 For `extended/animated-alpha-png`, source worker `ec9a30280` skipped compression with a multiple-frame reason, saved no copy and kept the original. This is safe refusal for this APNG sample, not animated-image compression or installed-interface acceptance.
 
 For `extended/fictional-gps`, source `df49e52f1` and Dev worker `bcc2cbd90f5a` saved a smaller copy without the input's fictional GPS and camera EXIF, but did not warn. Both kept the original. A separate [source fix](https://github.com/Belalkf/treaner/tree/main) warns before ordinary photo compression and in saved results; it does not preserve those EXIF fields. Installed UI remains unverified.

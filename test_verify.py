@@ -54,7 +54,12 @@ class VerifyTests(unittest.TestCase):
                     self.assertIn("dejavu-LICENSE.txt", (source / row["notice"]).read_text())
                     self.assertTrue((source / "notices/dejavu-LICENSE.txt").is_file())
                 if row["rights"] == "MIT NON-AI AND LittleCMS profile notice":
-                    self.assertEqual(row["notice"], "notices/srgb-field-chart.md")
+                    self.assertIn(row["notice"], {"notices/srgb-field-chart.md", "notices/apng-icc-timing.md"})
+                    notice = (source / row["notice"]).read_text()
+                    self.assertIn("../LICENSE", notice)
+                    if row["notice"] == "notices/apng-icc-timing.md":
+                        self.assertIn("srgb-field-chart.md", notice)
+                    self.assertIn("No copyright, use freely", (source / "notices/srgb-field-chart.md").read_text())
                 if row["rights"] == "CC0-1.0 AND MIT NON-AI":
                     self.assertEqual(row["notice"], "notices/vfr-impulse-audio.md")
                 if row["rights"] == "Apache-2.0 AND CC0-1.0":
