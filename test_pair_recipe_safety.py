@@ -12,6 +12,8 @@ ROOT = Path(__file__).parent
 CASES = (
     ('orientation-normalized.py', 'structure', 'rotated-exif.jpg', 'rotated-exif-normalized.png'),
     ('gif-timing-changed.py', 'extended', 'moving-marker.gif', 'moving-marker-timing-changed.gif'),
+    ('motion-loop-changed.py', 'extended', 'motion-bars.webp', 'motion-bars-loop-changed.webp'),
+    ('motion-timing-changed.py', 'extended', 'motion-bars.webp', 'motion-bars-timing-changed.webp'),
 )
 
 
@@ -50,7 +52,7 @@ class PairRecipeSafetyTest(unittest.TestCase):
                 result = run(destination)
                 self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
                 expected = ROOT / 'samples' / folder / output_name
-                if output_name.endswith('.gif'):
+                if output_name.endswith(('.gif', '.webp')):
                     self.assertEqual(existing.read_bytes(), expected.read_bytes())
                 else:
                     with Image.open(existing) as generated, Image.open(expected) as known:
