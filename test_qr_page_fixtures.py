@@ -67,3 +67,10 @@ def test_repeated_rotated_qr_image():
         'Grüße aus Köln': 1, 'https://example.test/qr?x=1&y=two': 1,
     })
     assert {code.orientation for code in results} == {0, 90, -90, 180}
+
+
+def test_repeated_qr_review_guide():
+    text = (ROOT / 'qr-repeated-rotated-review.md').read_text(encoding='utf-8')
+    assert '(qr-repeated-rotated.png)' in text
+    assert text.count('`Treaner repeated 42`') == 3
+    assert '`Grüße aus Köln`' in text and '`https://example.test/qr?x=1&y=two`' in text

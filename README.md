@@ -28,7 +28,7 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
-For `extended/qr-repeated-rotated`, expect six results: `Treaner repeated 42` three times, plus `Treaner rotated 90`, `Grüße aus Köln` and `https://example.test/qr?x=1&y=two` once each. The codes have four orientations. Treaner source `61a99fda0` read all six while keeping the original unchanged. This synthetic image does not establish phone-camera or installed-app behavior. [Fixture terms and recipe](notices/qr-synthetic-cc0.md).
+The [repeated and rotated QR image](samples/extended/qr-repeated-rotated.png) has six codes, including three copies of one text and four orientations. Use its [review guide](samples/extended/qr-repeated-rotated-review.md) to check each position. Treaner source `61a99fda0` read all six while keeping the original unchanged. This synthetic image does not establish phone-camera or installed-app behavior. [Fixture terms and recipe](notices/qr-synthetic-cc0.md).
 
 On 30 December 2026, the independent `icalendar` 6.3.2 parser read all four calendar samples, including the moved instance and alarm. It also read two events made by Treaner source `df49e52f1`, preserving Arabic text, escaped characters, line folds, the exclusive all-day end and Berlin's UTC time. Separately, `recurring-ical-events` 3.10.3 expanded the zoned sample to the three expected dates, including the moved event, exclusion and clock change. This did not test an installed calendar app or recurrence in Treaner.
 
