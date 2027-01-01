@@ -1,5 +1,5 @@
 """Check a fictional ICS with a timezone defined inside the file."""
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import unittest
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -13,6 +13,7 @@ except ImportError:
 
 SOURCE = Path(__file__).parent / 'samples/structure/custom-vtimezone.ics'
 MISSING = SOURCE.with_name('missing-vtimezone.ics')
+SEASONAL = SOURCE.with_name('seasonal-vtimezone.ics')
 
 
 class CustomTimezoneTests(unittest.TestCase):
@@ -36,6 +37,26 @@ class CustomTimezoneTests(unittest.TestCase):
     def test_missing_zone_is_not_silently_assumed(self):
         with self.assertRaises(CalendarParseError):
             IcsCalendarStream.calendar_from_ics(MISSING.read_text())
+
+    def test_seasonal_zone_has_transition_rules_and_crlf(self):
+        data = SEASONAL.read_bytes()
+        self.assertNotIn(b'\n', data.replace(b'\r\n', b''))
+        self.assertIn(b'TZID:Custom/Season\r\n', data)
+        self.assertIn(b'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\n', data)
+        self.assertIn(b'RRULE:FREQ=WEEKLY;COUNT=3\r\n', data)
+        with self.assertRaises(ZoneInfoNotFoundError):
+            ZoneInfo('Custom/Season')
+
+    @unittest.skipUnless(IcsCalendarStream, 'Optional ical library checks the seasonal zone.')
+    def test_seasonal_zone_changes_utc_time_not_wall_time(self):
+        calendar = IcsCalendarStream.calendar_from_ics(SEASONAL.read_text())
+        events = calendar.timeline_tz(timezone.utc).overlapping(
+            datetime(2030, 3, 1, tzinfo=timezone.utc), datetime(2030, 5, 1, tzinfo=timezone.utc))
+        events = list(events)
+        self.assertEqual([event.start.isoformat() for event in events],
+                         ['2030-03-24T09:00:00+01:00', '2030-03-31T09:00:00+02:00',
+                          '2030-04-07T09:00:00+02:00'])
+        self.assertEqual([event.start.astimezone(timezone.utc).hour for event in events], [8, 7, 7])
 
     @unittest.skipUnless(IcsCalendarStream, 'Optional ical library checks the embedded zone.')
     def test_embedded_zone_defines_the_event_instant(self):
