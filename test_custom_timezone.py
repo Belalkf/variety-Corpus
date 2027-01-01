@@ -14,6 +14,7 @@ except ImportError:
 SOURCE = Path(__file__).parent / 'samples/structure/custom-vtimezone.ics'
 MISSING = SOURCE.with_name('missing-vtimezone.ics')
 SEASONAL = SOURCE.with_name('seasonal-vtimezone.ics')
+GAP = SOURCE.with_name('seasonal-gap.ics')
 
 
 class CustomTimezoneTests(unittest.TestCase):
@@ -57,6 +58,23 @@ class CustomTimezoneTests(unittest.TestCase):
                          ['2030-03-24T09:00:00+01:00', '2030-03-31T09:00:00+02:00',
                           '2030-04-07T09:00:00+02:00'])
         self.assertEqual([event.start.astimezone(timezone.utc).hour for event in events], [8, 7, 7])
+
+    def test_gap_case_changes_only_the_fictional_meeting(self):
+        expected = (SEASONAL.read_bytes().replace(b'20300324T090000', b'20300324T023000')
+                    .replace(b'20300324T100000', b'20300324T033000')
+                    .replace(b'Fictional season meeting', b'Fictional clock-change meeting'))
+        self.assertEqual(GAP.read_bytes(), expected)
+        self.assertNotIn(b'\n', expected.replace(b'\r\n', b''))
+
+    @unittest.skipUnless(IcsCalendarStream, 'Optional ical library checks the gap case.')
+    def test_trial_library_gap_interpretation(self):
+        calendar = IcsCalendarStream.calendar_from_ics(GAP.read_text())
+        events = list(calendar.timeline_tz(timezone.utc).overlapping(
+            datetime(2030, 3, 1, tzinfo=timezone.utc), datetime(2030, 5, 1, tzinfo=timezone.utc)))
+        # Record this version's behavior, not a universal expected interpretation.
+        self.assertEqual([event.start.isoformat() for event in events],
+                         ['2030-03-24T02:30:00+01:00', '2030-03-31T03:30:00+02:00',
+                          '2030-04-07T02:30:00+02:00'])
 
     @unittest.skipUnless(IcsCalendarStream, 'Optional ical library checks the embedded zone.')
     def test_embedded_zone_defines_the_event_instant(self):
