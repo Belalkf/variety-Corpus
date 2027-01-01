@@ -12,19 +12,24 @@ import unittest
 class VfrAudioTests(unittest.TestCase):
     def test_recipe_refuses_existing_output_and_zero_exit_error(self):
         root = Path(__file__).parent
-        recipe = root / 'recipes/vfr-audio-first.sh'
-        existing = root / 'samples/extended/vfr-audio-first.mp4'
-        before = hashlib.sha256(existing.read_bytes()).digest()
-        result = subprocess.run(['/bin/sh', str(recipe)], capture_output=True, timeout=10)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(hashlib.sha256(existing.read_bytes()).digest(), before)
-        absent = root / 'samples/extended/vfr-test-must-not-exist.mp4'
-        self.assertFalse(absent.exists())
-        fake = 'ffmpeg() { printf "simulated FFmpeg error\\n" >&2; return 0; }; . "$0"'
-        result = subprocess.run(['/bin/sh', '-c', fake, str(recipe), str(absent)],
-                                capture_output=True, timeout=10)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertFalse(absent.exists())
+        cases = [('vfr-audio-first.sh', 'vfr-audio-first.mp4'),
+                 ('vfr-with-impulses.sh', 'vfr-impulse-audio.mp4'),
+                 ('ts-audio-first.sh', 'transport-audio-first.mp4')]
+        for script, sample in cases:
+            with self.subTest(script=script):
+                recipe = root / 'recipes' / script
+                existing = root / 'samples/extended' / sample
+                before = hashlib.sha256(existing.read_bytes()).digest()
+                result = subprocess.run(['/bin/sh', str(recipe)], capture_output=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(hashlib.sha256(existing.read_bytes()).digest(), before)
+                absent = root / 'samples/extended/vfr-test-must-not-exist.mp4'
+                self.assertFalse(absent.exists())
+                fake = 'ffmpeg() { printf "simulated FFmpeg error\\n" >&2; return 0; }; . "$0"'
+                result = subprocess.run(['/bin/sh', '-c', fake, str(recipe), str(absent)],
+                                        capture_output=True, timeout=10)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(absent.exists())
 
     def test_video_timing_matches_silent_source_and_audio_is_present(self):
         root = Path(__file__).parent / 'samples/extended'
