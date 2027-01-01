@@ -10,6 +10,8 @@ The fictional [gapped chapter metadata](samples/extended/gapped-chapters.ffmeta)
 
 The [synthetic 120 fps video](samples/extended/synthetic-120fps.mp4) checks video compression above 60 frames per second. It is generated from a CC0 test pattern, not natural camera footage; its [notice](notices/synthetic-120fps.md) records the recipe and source checks.
 
+The [compact mixed-codec video](samples/extended/compact-mixed-codecs.mp4) combines MP3 and ALAC sound tracks with English and Spanish subtitles. It is a synthetic CC0 derivative; its [notice](notices/compact-mixed-codecs.md) records its recipe, checks and limits.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
