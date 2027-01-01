@@ -1,4 +1,5 @@
 """Check that both public QR fixtures keep their distinct pages and texts."""
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -54,3 +55,15 @@ def test_pdf_qr_pages():
                 page.close()
     finally:
         document.close()
+
+
+def test_repeated_rotated_qr_image():
+    with Image.open(ROOT / 'qr-repeated-rotated.png') as image:
+        assert image.size == (720, 480) and image.mode == 'RGB' and not image.info
+        results = zxing.read_barcodes(image, formats=zxing.BarcodeFormat.QRCode,
+                                       text_mode=zxing.TextMode.Plain)
+    assert Counter(code.text for code in results) == Counter({
+        'Treaner repeated 42': 3, 'Treaner rotated 90': 1,
+        'Grüße aus Köln': 1, 'https://example.test/qr?x=1&y=two': 1,
+    })
+    assert {code.orientation for code in results} == {0, 90, -90, 180}
