@@ -31,6 +31,8 @@ class CalendarFixtureTest(unittest.TestCase):
         self.assertEqual(first['EXDATE;TZID=Europe/Berlin'], '20300408T090000')
         self.assertEqual(moved['RECURRENCE-ID;TZID=Europe/Berlin'], '20300401T090000')
         self.assertEqual(moved['DTSTART;TZID=Europe/Berlin'], '20300402T121500')
+        unfolded = data.replace(b'\r\n ', b'').decode('utf-8')
+        self.assertIn('DESCRIPTION:Weekly review across the daylight saving change\\, with an exception moved to a different day.', unfolded)
         zone = ZoneInfo('Europe/Berlin')
         def instant(value):
             return datetime.strptime(value, '%Y%m%dT%H%M%S').replace(tzinfo=zone)

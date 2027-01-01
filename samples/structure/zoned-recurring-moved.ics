@@ -28,7 +28,7 @@ RRULE:FREQ=WEEKLY;COUNT=4
 EXDATE;TZID=Europe/Berlin:20300408T090000
 SUMMARY:Fictional equipment review
 DESCRIPTION:Weekly review across the daylight saving change\, with an
- exception moved to a different day.
+  exception moved to a different day.
 END:VEVENT
 BEGIN:VEVENT
 UID:zone-series@example.invalid
