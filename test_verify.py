@@ -19,7 +19,12 @@ class VerifyTests(unittest.TestCase):
             if row["notice"] == "LICENSE":
                 self.assertEqual(row["rights"], "MIT NON-AI")
             else:
-                self.assertIn(row["rights"], {"MIT", "MIT NON-AI", "MIT NON-AI AND MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0", "MIT NON-AI AND LittleCMS profile notice", "CC0-1.0 AND MIT NON-AI", "MIT NON-AI AND Bitstream Vera"})
+                self.assertIn(row["rights"], {"MIT", "MIT NON-AI", "MIT NON-AI AND MIT", "CC0-1.0", "CC-BY-4.0", "CC0-1.0 AND MIT", "Apache-2.0 AND CC0-1.0", "MIT NON-AI AND LittleCMS profile notice", "CC0-1.0 AND MIT NON-AI", "MIT NON-AI AND Bitstream Vera", "US public domain (USGS; edited)"})
+                if row["rights"] == "US public domain (USGS; edited)":
+                    self.assertEqual(row["notice"], "notices/usgs-caddisflies.md")
+                    notice = (source / row["notice"]).read_text()
+                    self.assertIn("https://www.usgs.gov/media/videos/caddisflies-artificial-stream", notice)
+                    self.assertIn("does not imply USGS endorsement", notice)
                 if row["rights"] == "MIT NON-AI":
                     self.assertIn("../LICENSE", (source / row["notice"]).read_text())
                 if row["rights"] == "MIT NON-AI AND MIT":
