@@ -1,5 +1,6 @@
 """Keep the controlled VFR plus non-musical audio case useful for sync tests."""
 import array
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -9,6 +10,22 @@ import unittest
 
 @unittest.skipUnless(shutil.which('ffprobe') and shutil.which('ffmpeg'), 'Install FFmpeg tools to inspect the fixture.')
 class VfrAudioTests(unittest.TestCase):
+    def test_recipe_refuses_existing_output_and_zero_exit_error(self):
+        root = Path(__file__).parent
+        recipe = root / 'recipes/vfr-audio-first.sh'
+        existing = root / 'samples/extended/vfr-audio-first.mp4'
+        before = hashlib.sha256(existing.read_bytes()).digest()
+        result = subprocess.run(['/bin/sh', str(recipe)], capture_output=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(hashlib.sha256(existing.read_bytes()).digest(), before)
+        absent = root / 'samples/extended/vfr-test-must-not-exist.mp4'
+        self.assertFalse(absent.exists())
+        fake = 'ffmpeg() { printf "simulated FFmpeg error\\n" >&2; return 0; }; . "$0"'
+        result = subprocess.run(['/bin/sh', '-c', fake, str(recipe), str(absent)],
+                                capture_output=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(absent.exists())
+
     def test_video_timing_matches_silent_source_and_audio_is_present(self):
         root = Path(__file__).parent / 'samples/extended'
         def times(path):
