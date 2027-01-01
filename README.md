@@ -32,6 +32,8 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
+`extended/rgb16-precision-chart` is a fictional 64 × 48 RGB PNG with 16-bit channels and nonzero low-order detail. Its [recipe](recipes/rgb16-precision-chart.py) uses PyPNG 0.20220715.0; the [generator notice](notices/pypng-MIT.txt) records its MIT terms separately from the corpus license. The independent corpus test checks every channel value, PNG checksums and absence of metadata chunks. Local Treaner source `1f5981b34` copied the exact bytes from clipboard transfer into Your files and Results; the input hash stayed unchanged. Image review still refuses this source because its decoder cannot preserve the color precision. This is not an installed-app or image-editing acceptance check.
+
 `documents/summary-german-abbreviations` is a fictional service notice with `bzw.`, `ca.`, a deadline and a prohibition. Treaner source previously split both abbreviations into incomplete sentence fragments. Local source commit `c177ca47d` kept the three full sentences in the key-sentence review and saved TXT report; the input hash stayed unchanged. This check used no model and does not establish installed-interface behavior or correct segmentation of all abbreviations.
 
 The [large fictional logo](samples/extended/large-fictional-logo.png) is a high-entropy PNG above 2 MiB for QR logo intake; its [recipe and CC0 notice](notices/qr-synthetic-cc0.md) record its origin.
