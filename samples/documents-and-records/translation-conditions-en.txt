@@ -1,0 +1,6 @@
+Do not return the blue battery to the drop box.
+If the service desk is closed, leave the battery at home and call the desk the next day.
+Bring the receipt only if the battery is damaged.
+The service is free unless a replacement cable is needed.
+The appointment is on 8 July 2027 at 09:30; the repair usually takes 2–3 days.
+Reference: FIX-0417; email repairs@example.invalid.

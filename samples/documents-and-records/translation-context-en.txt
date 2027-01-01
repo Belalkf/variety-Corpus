@@ -1,0 +1,4 @@
+The draft is ready for review by the team.
+The software is ready for testing.
+The student is ready for the exam.
+Invoice INV-2042: $1,250.50; contact: https://example.invalid/info; hello {name}.

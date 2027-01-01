@@ -31,4 +31,13 @@ Source: [translation-context-de.txt](translation-context-de.txt)
 - [ ] Keep the three distinct meanings: document review, software testing and an exam.
 - [ ] Preserve the invoice identifier, the value and currency, the URL and the `{name}` placeholder. Keeping the original `1.250,50 €` is acceptable; `1,250,50 €` is not a correct conversion.
 
+## Review, testing and exam: English to German
+
+Source: [translation-context-en.txt](translation-context-en.txt)
+
+> Der Entwurf ist zur Prüfung durch das Team bereit. Die Software ist bereit zum Testen. Die Studentin oder der Student ist bereit für die Prüfung. Rechnung INV-2042: $1,250.50; Kontakt: https://example.invalid/info; Hallo {name}.
+
+- [ ] Keep the three distinct meanings: document review, software testing and an exam. The source does not specify the student's gender.
+- [ ] Preserve the invoice identifier, the value and currency, the URL and the `{name}` placeholder. Keeping the original `$1,250.50` is acceptable; do not silently change its value.
+
 Review fluency and other errors too. Passing these checks alone does not establish that the translation is suitable for a customer.
