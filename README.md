@@ -14,6 +14,8 @@ The [compact mixed-codec video](samples/extended/compact-mixed-codecs.mp4) combi
 
 The [fast variable-rate video](samples/extended/synthetic-fast-vfr.mp4) alternates short and long picture intervals above 60 frames per second on average. Its [notice](notices/synthetic-fast-vfr.md) records the synthetic source and timing checks.
 
+The [fast-burst video](samples/extended/synthetic-vfr-burst.mp4) has an ordinary average frame rate but a short burst of very closely spaced frames. Its [notice](notices/synthetic-vfr-burst.md) records the generated source and the timing checks.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
