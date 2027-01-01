@@ -1,8 +1,11 @@
 """Make the fictional transparent dashboard image in Variety Corpus."""
+import argparse
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-output = Path(__file__).resolve().parents[1] / 'samples/structure/transparent-dashboard.png'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('output', type=Path, help='New PNG file')
+output = parser.parse_args().output
 image = Image.new('RGBA', (960, 600), (0, 0, 0, 0))
 draw = ImageDraw.Draw(image)
 draw.rounded_rectangle((36, 36, 924, 564), radius=32, fill=(19, 51, 66, 228))
@@ -15,4 +18,5 @@ for i in range(3):
     draw.text((left + 20, 175), f'STATION {i + 1}', fill=(16, 54, 60, 255))
     for j in range(5):
         draw.rounded_rectangle((left + 20, 225 + j * 50, left + 30 + (j + i + 1) * 28, 251 + j * 50), radius=7, fill=(32 + i * 40, 120 + j * 15, 135, 80 + j * 30))
-image.save(output, format='PNG', compress_level=1)
+with output.open('xb') as stream:
+    image.save(stream, format='PNG', compress_level=1)
