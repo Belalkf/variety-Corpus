@@ -4,6 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).parent / 'samples/documents-and-records'
 
 
+def test_german_abbreviations_notice_has_three_complete_review_facts():
+    text = (ROOT / 'summary-german-abbreviations.txt').read_text(encoding='utf-8')
+    assert text == ('Bitte sende die Unterlagen bzw. den Antrag bis Freitag an das Serviceteam. '
+                    'Die Bearbeitung dauert ca. 3 Werktage. '
+                    'Persönliche Dokumente dürfen nicht in die öffentliche Rückgabebox gelegt werden.\n')
+
+
 def test_fictional_batch_has_distinct_sources_and_review_facts():
     pool = (ROOT / 'summary-pool-notice.txt').read_text(encoding='utf-8')
     workshop = (ROOT / 'summary-workshop-notice-de.txt').read_text(encoding='utf-8')
