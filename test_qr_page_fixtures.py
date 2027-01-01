@@ -5,7 +5,6 @@ import pytest
 
 Image = pytest.importorskip('PIL.Image')
 zxing = pytest.importorskip('zxingcpp')
-pymupdf = pytest.importorskip('pymupdf')
 
 ROOT = Path(__file__).resolve().parent / 'samples/extended'
 EXPECTED = {f'Treaner synthetic QR {number:02d}' for number in range(1, 26)}
@@ -27,12 +26,31 @@ def test_tiff_qr_pages():
 
 
 def test_pdf_qr_pages():
-    with pymupdf.open(ROOT / 'qr-pages.pdf') as document:
+    pdfium = pytest.importorskip('pypdfium2')
+    pypdf = pytest.importorskip('pypdf')
+    path = ROOT / 'qr-pages.pdf'
+    reader = pypdf.PdfReader(path)
+    assert len(reader.pages) == 3
+    assert not reader.attachments
+    assert all(not reader.metadata.get(key) for key in ('/Author', '/Subject', '/Keywords', '/Creator'))
+    assert all(not page.extract_text() and not page.get('/Annots') for page in reader.pages)
+    document = pdfium.PdfDocument(path)
+    try:
         assert len(document) == 3
-        assert not document.embfile_count()
-        assert all(not document.metadata[key] for key in ('author', 'subject', 'keywords', 'creator'))
-        for page, expected in zip(document, (EXPECTED, set(), {'Treaner final page'})):
-            pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-            with Image.frombytes('RGB', (pixmap.width, pixmap.height), pixmap.samples) as image:
-                assert codes(image) == expected
-            assert not page.get_text() and not list(page.annots() or ())
+        for index, expected in enumerate((EXPECTED, set(), {'Treaner final page'})):
+            page = document[index]
+            try:
+                found = set()
+                # Rasterization can affect which of the small codes a reader finds.
+                for scale in (2, 3):
+                    bitmap = page.render(scale=scale)
+                    try:
+                        with bitmap.to_pil() as image:
+                            found.update(codes(image))
+                    finally:
+                        bitmap.close()
+                assert found == expected
+            finally:
+                page.close()
+    finally:
+        document.close()
