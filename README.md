@@ -8,6 +8,8 @@ The [recurring calendar review guide](samples/structure/zoned-recurring-moved-re
 
 The fictional [gapped chapter metadata](samples/extended/gapped-chapters.ffmeta) supplies a long Arabic title and a chapter comment for testing preservation of chapter gaps. Its [notice](notices/gapped-chapters.md) explains how to combine it with the synthetic chaptered video and records a local MP4 conversion that lost details.
 
+The [synthetic 120 fps video](samples/extended/synthetic-120fps.mp4) checks video compression above 60 frames per second. It is generated from a CC0 test pattern, not natural camera footage; its [notice](notices/synthetic-120fps.md) records the recipe and source checks.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
