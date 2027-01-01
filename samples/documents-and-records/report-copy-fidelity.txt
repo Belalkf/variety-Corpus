@@ -1,0 +1,8 @@
+Fictional workshop report: copy fidelity
+
+Price  42 EUR
+  Pickup: west desk
+Formula: a × b ≠ c
+Symbol: A 𝄞 B
+Deutsch: Grüße aus Köln.
+العربية: الموعد يوم الجمعة.
