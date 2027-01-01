@@ -2,6 +2,8 @@
 
 Small test files for preview, import, metadata and conversion checks. The samples cover different structures, such as a recurring calendar event, a notebook with saved output, a CMYK JPEG, a fictional GPS-tagged JPEG, an animated WebP and a video with two audio tracks.
 
+The [recurring calendar review guide](samples/structure/zoned-recurring-moved-review.md) gives expected local and UTC times for an excluded and a moved occurrence across daylight saving. It also distinguishes a literal source preview from an expanded calendar view.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
