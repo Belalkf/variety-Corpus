@@ -12,6 +12,8 @@ The [synthetic 120 fps video](samples/extended/synthetic-120fps.mp4) checks vide
 
 The [compact mixed-codec video](samples/extended/compact-mixed-codecs.mp4) combines MP3 and ALAC sound tracks with English and Spanish subtitles. It is a synthetic CC0 derivative; its [notice](notices/compact-mixed-codecs.md) records its recipe, checks and limits.
 
+The [fast variable-rate video](samples/extended/synthetic-fast-vfr.mp4) alternates short and long picture intervals above 60 frames per second on average. Its [notice](notices/synthetic-fast-vfr.md) records the synthetic source and timing checks.
+
 Use [catalog.tsv](catalog.tsv) to choose an input by its stable ID and structure. It lists each source and license notice. Work on a copy when your test writes to a file.
 
 | Folder | Examples |
