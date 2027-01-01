@@ -230,3 +230,5 @@ When an editable copy of the 17.1 MP image pair changed during source comparison
 Both recipes take an existing output folder and refuse to replace an existing file or link.
 
 The [BEA GDP page and review guide](samples/extended/bea-gdp-2019-table-review.md) provide a real published numeric table, rasterized from the 2019 release. The [source and rights note](notices/bea-gdp-2019-ocr.md) records attribution and the rendering. In one source trial, Apple Vision recognized five selected values, while Tesseract missed decimal points and a negative sign; the rest of the table and the installed app were not fully assessed. The recipe requires the matching source PDF and refuses existing output files and links.
+
+The fictional [German slide and review guide](samples/workshop-documents/german-report-review.md) cover styled text, an ambiguous review label, a hyperlink and a speaker note. Two source translation providers preserved structure and notes but mistranslated the status. This is a single case; packaged translation and customer acceptance remain open. The [notice](notices/german-report-review.md) describes the template licence and neutralized ZIP timestamps.
