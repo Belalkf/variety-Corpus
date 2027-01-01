@@ -32,6 +32,8 @@ Finder may create `.DS_Store` files while browsing. The check ignores these unle
 
 The catalog covers selected structures. When adding a sample, record the gap it covers and keep its source URL, license notice, stable ID and SHA-256. Use fictional content or check that the source grants permission to share the file and its contents.
 
+The [large fictional logo](samples/extended/large-fictional-logo.png) is a high-entropy PNG above 2 MiB for QR logo intake; its [recipe and CC0 notice](notices/qr-synthetic-cc0.md) record its origin.
+
 The [repeated and rotated QR image](samples/extended/qr-repeated-rotated.png) has six codes, including three copies of one text and four orientations. Use its [review guide](samples/extended/qr-repeated-rotated-review.md) to check each position. Treaner source `61a99fda0` read all six while keeping the original unchanged. This synthetic image does not establish phone-camera or installed-app behavior. [Fixture terms and recipe](notices/qr-synthetic-cc0.md).
 
 The [phone-style VFR sample](samples/extended/vfr-phone-metadata.mp4) combines variable timing, rotation, non-musical audio, and fictional location and date tags; it is synthetic. Its [review guide](samples/extended/vfr-phone-metadata-review.md) explains what remains after metadata cleanup. Treaner source `344753803` warned and refused a copy when ExifTool was unavailable; with local ExifTool 13.72 it removed the checked location tags while retaining checked streams and packet timing. The input stayed unchanged. Installed-app behavior and complete privacy removal are not established.
